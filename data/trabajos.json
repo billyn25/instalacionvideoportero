@@ -1,5 +1,14 @@
 [
   {
+    "municipio": "Campezo / Kanpezu",
+    "titulo": "Instalación de videoportero Golmar con lector integrado en Campezo",
+    "descripcion": "Instalamos una placa Golmar en la entrada del edificio. Las visitas consultan el directorio y marcan el código de la vivienda en el teclado. Los vecinos pueden abrir con su llave de proximidad en el lector integrado bajo el teclado.",
+    "foto": "campezo-golmar-lector.webp",
+    "alt": "Placa Golmar en Campezo con cámara, directorio de viviendas, teclado y lector de proximidad",
+    "tipo": "porteros",
+    "estado": "Instalación realizada"
+  },
+  {
     "municipio": "Artziniega",
     "tipo": "antenas",
     "estado": "Sustitución realizada",

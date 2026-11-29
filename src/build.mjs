@@ -44,7 +44,7 @@ const referenceEntries = ['bizkaia-alava', 'gipuzkoa-navarra', 'asturias-burgos-
  .flatMap(group => Object.entries(read('data/referencias-'+group+'.json')));
 const localReferences = Object.fromEntries(referenceEntries);
 if (referenceEntries.length !== Object.keys(localReferences).length) throw new Error('Hay referencias locales duplicadas');
-const extendedRoutes = read('data/rutas-madrid-bizkaia.json');
+const extendedRoutes = [...read('data/rutas-madrid-bizkaia.json'), ...read('data/rutas-alava.json')];
 const extendedCodes = new Set(extendedRoutes.map(route => route.code));
 for (const route of extendedRoutes) {
  const {code,destination,capital,origin} = route;
@@ -579,6 +579,10 @@ for (const [id,name,copy,detail] of servicios) {
   +'<section class="wrap">'+communityLink('')+'</section>'+band('Dónde damos servicio',areaCards())+callout(),
   {trail:[['/servicios/','Servicios'],['',name]],service:name});
 }
+const weatherLocations = read('data/aemet-alava.json');
+const campezo = townsByCode.get('01017');
+const campezoNearby = towns.filter(t => t.area === campezo.area && t !== campezo)
+ .sort((a,b) => distance(campezo,a)-distance(campezo,b)).slice(0,5);
 const artziniega = townsByCode.get('01004');
 const antennaNeighbours = towns.filter(t => t.entry && t !== artziniega && distance(artziniega,t) <= (15/111)**2)
  .sort((a,b) => distance(artziniega,a)-distance(artziniega,b));
@@ -696,6 +700,8 @@ for (const area of areaList) {
      '<p>Si buscas un antenista en los alrededores, selecciona tu municipio para consultar el desplazamiento y pedir una revisión.</p>'+list(antennaNeighbours.map(t => '<li>'+link(t.path+'#antena-cercana',t.name)+'</li>')))
      : antennaArea ? band('¿Ha dejado de verse la TDT después del viento en '+town.name+'?',
        '<p>Indica si han desaparecido todos los canales o solo algunos. En una comunidad, pregunta si les ocurre a otros vecinos. Con esos datos podemos preparar la revisión de la antena, el soporte y la distribución de señal.</p><p>'+link(artziniega.path+'#trabajos','Trabajo cercano: cambio de torreta y antenas en Artziniega')+' · '+link(requestPath(town.name,false,'antena'),'Pedir antenista en '+town.name)+'</p>','antena-cercana') : '')
+   +(campezoNearby.includes(town) ? band('Videoportero con lector de llaveros cerca de '+town.name,
+     '<p>En Campezo instalamos una placa Golmar que combina la llamada por teclado con la apertura por proximidad.</p><p>'+link(campezo.path+'#trabajos','Ver la instalación y la foto de Campezo')+'</p>') : '')
    +(localCases ? band('Casos de comunidades en '+town.name,localCases) : '')
    +localPreparation(town,focus,heading)
    +band('Instalar un videoportero o reparar el portero en '+town.name,
@@ -739,6 +745,8 @@ for (const area of areaList) {
       const job = jobsAt(other.name).find(item => item.path) || jobsAt(other.name)[0];
       return '<li><strong>'+esc(other.name)+'</strong> · '+link('/trabajos/#'+jobAnchor(job),job.titulo)+'</li>';
      }))) : '')
+   +(town.area === campezo.area ? band('El tiempo en '+town.name,
+     '<iframe title="Previsión de AEMET en '+esc(town.name)+'" loading="lazy" style="width:100%;height:220px;border:0" src="https://www.aemet.es/es/eltiempo/prediccion/municipios/mostrarwidget/'+weatherLocations[town.code]+'?w=g4p01110001ohmffffffw508z197x4f86d9t95b6e9r1s8n2"></iframe>','tiempo') : '')
    +travelNotice(town.name,town.code)
    +callout(town.name),{place:town.name,trail:[[areaUrl,area.name],['',town.name]],service:title,image:townPhoto?.path});
  }

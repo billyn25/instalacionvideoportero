@@ -78,15 +78,15 @@ export const guias = [
   },
   {
     id: 'llaveros-portal',
-    title: 'Añadir apertura con llaveros al portero del portal',
+    title: '¿Se puede abrir el portal con llavero sin cambiar el videoportero?',
     description: 'Qué revisar para instalar un lector, conservar el portero existente y organizar el alta y la baja de llaveros de los vecinos.',
     match: /llavero|lector|tarjeta|proximidad|c[oó]digo|acceso/i,
     service: 'llaveros',
-    photos: ['sondika-tegui-lector-fermax.webp', 'portugalete-golmar-supra-dos-accesos.webp'],
+    photos: ['sondika-tegui-lector-fermax.webp', 'campezo-golmar-lector.webp', 'portugalete-golmar-supra-dos-accesos.webp'],
     sections: [
       { id: 'conservar', title: 'Valora el lector junto con el portero existente', body: `
         <p>La apertura con llavero permite que los vecinos accionen la puerta acercando su identificador a un lector. Según la instalación, el lector puede quedar integrado en la placa o colocarse junto a ella. La propuesta debe contemplar el espacio, la alimentación y el funcionamiento del abrepuertas.</p>
-        <p>En Sondika añadimos un lector Fermax junto a una placa Tegui existente. La comunidad conservó su videoportero y añadió esa forma de acceso. La foto del trabajo muestra dónde quedó instalado.</p>` },
+        <p>En Sondika añadimos un lector Fermax junto a una placa Tegui existente. La comunidad conservó su videoportero y añadió esa forma de acceso. En Campezo, en cambio, la comunidad estrenó una placa Golmar con el lector integrado bajo el teclado. Puedes comparar ambas soluciones en las fotos de esta guía.</p>` },
       { id: 'puertas', title: 'Define qué accesos debe abrir', body: `
         <p>Haz una lista de las puertas que se utilizarán. En un edificio con entrada principal y acceso secundario, interesa acordar si todos los vecinos tendrán permiso para ambas puertas y cómo se gestionará cada lector.</p>
         <p>En Portugalete documentamos una instalación Golmar Supra con lector en dos accesos. Para una propuesta similar, además del número de llaveros, necesitamos saber qué cerraduras y placas tiene el edificio.</p>` },
@@ -158,5 +158,28 @@ export const guias = [
         <ol><li>¿Qué referencias de placa y terminales se incluyen, y qué funciones tendrá cada vivienda?</li><li>¿Qué cable se conserva y qué comprobaciones permiten aprovecharlo?</li><li>¿Qué alimentación, distribuidores o equipos de red necesita el conjunto?</li><li>¿Qué conexión y cuentas hacen falta para las llamadas al móvil?</li><li>¿Cómo se probarán las llamadas, imagen y apertura de cada acceso?</li></ol>
         <p>Para preparar la consulta, envía fotos exteriores de la placa y de los terminales e indica viviendas y puertas. Si hay planos o referencias del sistema, ayudan a revisar la propuesta. No hace falta desmontar el equipo para reunir esa información.</p>` },
     ],
+  },
+  {
+    id: 'presupuesto-videoportero-comunidad', title: 'Cómo comparar presupuestos de videoportero para una comunidad',
+    description: 'Qué enviar al instalador, cómo comparar el coste por vivienda y cómo organizar el acceso a los pisos el día del cambio.',
+    service: 'instalacion', match: /presupuesto|administrador|presidente/i, photos: ['alcala-tegui-serie-8.webp'],
+    sections: [
+      {id:'preparar', title:'¿Qué tiene que enviar el presidente para pedir precio?', body:'<p>Contad las viviendas que reciben llamadas, incluidos bajos y locales con terminal. Indicad cuántos accesos tienen placa y si el garaje lleva un lector independiente. Adjuntad una foto de cada placa y otra de un terminal representativo. Si hay pisos con equipos distintos, señaladlo.</p>'},
+      {id:'comparar', title:'¿Por qué cambia el precio por vecino entre dos ofertas?', body:'<p>Separad los elementos comunes (placas, alimentación y distribución) del terminal de cada piso. Una oferta puede incluir todos los monitores y otra solo la placa exterior. Comparad también el cable que se renovará, los remates junto a la puerta, el desplazamiento y los impuestos.</p><p>Ejemplo: si diez viviendas quieren pantalla y dos prefieren audio, pedid el total para esa combinación y confirmación de compatibilidad. Dividir el precio de doce monitores entre doce oculta esa diferencia.</p>'},
+      {id:'cable', title:'¿Hay que cambiar los cables de todos los pisos?', body:'<p>Para decidirlo se identifica el sistema propuesto y se comprueba la línea existente, incluidos sus empalmes y derivaciones. Pedid que el presupuesto indique qué tramos se conservan y qué ocurriría si durante las pruebas aparece un tramo defectuoso.</p>'},
+      {id:'agenda', title:'¿Qué ocurre si un vecino está fuera el día de la instalación?', body:'<p>Antes de fijar fecha, acordad si su terminal antiguo seguirá funcionando durante el cambio, cuándo se completará esa vivienda y si la segunda visita está incluida. Reservad una persona de contacto por portal y anotad qué pisos quedan pendientes de probar.</p>'},
+      {id:'entrega', title:'¿Cómo sabemos que la instalación está terminada?', body:'<p>Desde cada entrada, llamad a cada piso y comprobad imagen, conversación en ambos sentidos y apertura de la puerta correcta. Registrad las incidencias por vivienda. Si hay llaveros o atención desde el móvil, probadlos por separado y dejad al administrador las referencias de los equipos.</p>'}
+    ]
+  },
+  {
+    id:'repuesto-telefonillo-comunidad', title:'¿Qué telefonillo o repuesto sirve para mi comunidad?',
+    description:'Cómo identificar un telefonillo Auta, Fermax o Tegui y qué comprobar antes de pedir un recambio para una vivienda o el portal.',
+    service:'reparacion', match:/repuesto|recambio|equivalencia/i, photos:['barakaldo-reparacion-grupo-fonico-tegui-egf1.webp'],
+    sections:[
+      {id:'referencia',title:'¿Basta con que el telefonillo sea de la misma marca?',body:'<p>Una marca puede tener varias familias de sistemas. Para consultar un recambio Auta, Fermax o Tegui, facilita la referencia visible del terminal y una foto frontal de la placa. Si conserváis el presupuesto original, suele ayudar a identificar la familia instalada. Deja las comprobaciones interiores al técnico.</p>'},
+      {id:'equivalencias',title:'¿Me sirve una tabla de equivalencias?',body:'<p>Comprueba si la tabla menciona la referencia exacta y el tipo de instalación. Una equivalencia entre teléfonos de audio convencionales no confirma que el sustituto funcione con una placa digital. Antes de comprar, pide confirmación para la llamada, la conversación y la apertura.</p>'},
+      {id:'sintoma',title:'Mi telefonillo no se escucha, ¿necesito uno nuevo?',body:'<p>Haz una llamada de prueba con alguien en el portal. Anota si suena, si tú oyes a la visita y si la visita te oye a ti. Repetid desde la misma entrada con otra vivienda. Si el mismo sentido de audio falla en varios pisos, conviene revisar primero lo que comparten antes de encargar varios terminales.</p>'},
+      {id:'mantenimiento',title:'¿Qué datos ayudan a reparar una avería Fermax que va y viene?',body:'<p>Anota la entrada, la vivienda y la hora del último fallo. Indica si el monitor llegó a encenderse, si se oyó la llamada y si abrió la puerta. Esa secuencia permite al mantenedor repetir la prueba y distinguir un fallo de llamada de otro de imagen o apertura.</p>'}
+    ]
   },
 ];

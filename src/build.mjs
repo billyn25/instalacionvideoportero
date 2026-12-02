@@ -44,7 +44,7 @@ const referenceEntries = ['bizkaia-alava', 'gipuzkoa-navarra', 'asturias-burgos-
  .flatMap(group => Object.entries(read('data/referencias-'+group+'.json')));
 const localReferences = Object.fromEntries(referenceEntries);
 if (referenceEntries.length !== Object.keys(localReferences).length) throw new Error('Hay referencias locales duplicadas');
-const extendedRoutes = [...read('data/rutas-madrid-bizkaia.json'), ...read('data/rutas-alava.json')];
+const extendedRoutes = [...read('data/rutas-madrid-bizkaia.json'), ...read('data/rutas-alava.json'), ...read('data/rutas-gipuzkoa.json'), ...read('data/rutas-asturias.json')];
 const extendedCodes = new Set(extendedRoutes.map(route => route.code));
 for (const route of extendedRoutes) {
  const {code,destination,capital,origin} = route;
@@ -568,6 +568,7 @@ for (const [id,name,copy,detail] of servicios) {
  if (serviceJobs.some(job=>!job)) throw new Error('Falta un trabajo para el servicio '+id);
  page('/servicios/'+id+'/',name,copy+' Tel. '+phone+'.',hero('Servicios',name,copy)
   +band('Qué revisamos antes de intervenir','<p class="readable">'+esc(detail)+'</p>'+(advice.length ? '<nav class="guide-toc" aria-label="Temas de este servicio"><ul>'+advice.map(section=>'<li>'+link('#'+section.id,section.title)+'</li>').join('')+'</ul></nav>' : ''))
+  +(id === 'instalacion' ? band('Preparar el presupuesto del portal','<p>'+link('/guias/presupuesto-videoportero-comunidad/','Qué comparar antes de elegir el videoportero de la comunidad')+'</p>') : '')
   +repairDetails+advice.map(section=>band(section.title,section.body,section.id)).join('')
   +(serviceJobs.length ? band('Trabajos relacionados con este servicio',jobCards(serviceJobs,true)
     + (['instalacion','reparacion'].includes(id) ? list(serviceJobs.map(job => {
@@ -608,6 +609,7 @@ if (communityJobs.some(job=>!job)) throw new Error('Falta una fotografía de tra
 page('/servicios/comunidades/',comunidades.title,comunidades.description,
  '<article class="wrap guide-article community-page"><div class="guide-heading"><p class="eyebrow">Presidentes y administradores de fincas</p><h1>'+esc(comunidades.title)+'</h1><p class="lede">'+esc(comunidades.intro)+'</p><p><a class="button" href="'+esc(requestPath('',true))+'">Preparar consulta de la comunidad</a></p></div>'
  +'<nav class="guide-toc" aria-label="Contenido para comunidades"><h2>Organiza la intervención</h2><ul>'+comunidades.sections.map(section=>'<li>'+link('#'+section.id,section.title)+'</li>').join('')+'</ul></nav>'
+ +'<p>'+link('/guias/presupuesto-videoportero-comunidad/','Cómo comparar dos presupuestos de videoportero')+' · '+link('/guias/repuesto-telefonillo-comunidad/','Cómo identificar un recambio para una vivienda')+'</p>'
  +comunidades.sections.map(section=>'<section id="'+section.id+'"><h2>'+esc(section.title)+'</h2>'+section.body+(section.id==='ejemplos-comunidades' ? jobCards(communityJobs,true) : '')+'</section>').join('')
  +'<section><h2>Consulta la atención en tu municipio</h2><p>'+link('/zonas/','Buscar mi municipio')+' · '+link(requestPath('',true),'Preparar presupuesto de comunidad')+'</p>'+contact()+'</section></article>',
  {trail:[['/servicios/','Servicios'],['','Comunidades de vecinos']],service:'Reparación e instalación de porteros y videoporteros para comunidades'});
@@ -653,6 +655,8 @@ for (const area of areaList) {
  page(areaUrl,installationSearch[area.slug]?.[0] || provinceTitle,installationSearch[area.slug]?.[1] || provinceTitle+'. Salida desde '+originFor(area.name)+'. Tel. '+contactFor(area.name).phone+'.',
   hero('Cobertura provincial',provinceTitle,area.intro,area.name,'un portero o videoportero','hero-local')
   +'<nav class="wrap province-nav" aria-label="Servicios y municipios de '+esc(area.name)+'">'+link('#municipios','Buscar municipio')+link('#servicio-provincial','Qué revisamos')+(areaJobs.length ? link('#trabajos','Trabajos de la zona') : '')+(provinceAntennas.length ? link('#antenas','Antenas y televisión') : '')+link('/zonas/?'+new URLSearchParams({provincia:area.name})+'#rutas-desde-bilbao','Consultar kilómetros')+'</nav>'
+  +(area.slug === 'gipuzkoa' ? band('Instalar un videoportero o reparar el audio del portal',
+    '<p>Si la comunidad quiere pasar de audio a cámara, '+link('/guias/presupuesto-videoportero-comunidad/','comparad las opciones por vivienda')+'. Si el equipo ya tiene cámara y falla la conversación, indicad en qué sentido falla el audio. En Donostia reparamos el grupo fónico de una placa Golmar Nexa.</p><p>'+link('/gipuzkoa/donostia-san-sebastian/#trabajos','Ver la placa y la reparación en Navarra 20')+'</p>') : '')
   +municipalDirectory(area)
   +(area.slug === 'madrid' ? band('Control de acceso para comunidades de Madrid',
     '<p class="readable">Si vuestra finca tiene portal, garaje y zonas comunes, preparad una lista de las puertas que debe abrir cada grupo de vecinos. Podemos valorar lectores de proximidad para esos accesos y comprobar si se puede conservar el videoportero del edificio.</p><p>'+link('/guias/llaveros-portal/','Preparar la instalación de llaveros en la comunidad')+'</p>','control-de-acceso') : '')
@@ -702,6 +706,9 @@ for (const area of areaList) {
        '<p>Indica si han desaparecido todos los canales o solo algunos. En una comunidad, pregunta si les ocurre a otros vecinos. Con esos datos podemos preparar la revisión de la antena, el soporte y la distribución de señal.</p><p>'+link(artziniega.path+'#trabajos','Trabajo cercano: cambio de torreta y antenas en Artziniega')+' · '+link(requestPath(town.name,false,'antena'),'Pedir antenista en '+town.name)+'</p>','antena-cercana') : '')
    +(campezoNearby.includes(town) ? band('Videoportero con lector de llaveros cerca de '+town.name,
      '<p>En Campezo instalamos una placa Golmar que combina la llamada por teclado con la apertura por proximidad.</p><p>'+link(campezo.path+'#trabajos','Ver la instalación y la foto de Campezo')+'</p>') : '')
+   +(['33044','28148','28092'].includes(town.code) ? band('Preparar el cambio del portero en '+town.name,
+     '<p>'+({'33044':'En Oviedo, si vais a pasar de telefonillo a pantalla, apuntad qué viviendas quieren vídeo y desde qué entradas deberán recibir imagen.', '28148':'En Torrejón de Ardoz, si solo fallan algunos pulsadores, pedid una valoración de reparación separada del coste de renovar toda la placa.', '28092':'En Móstoles, para llevar dos propuestas comparables a la junta, solicitad que ambas incluyan los mismos portales, terminales y pruebas de apertura.'})[town.code]+'</p><p>'+link('/guias/presupuesto-videoportero-comunidad/','Preguntas para comparar presupuestos de comunidad')+'</p>') : '')
+   +(town.area.slug === 'gipuzkoa' && town.code !== '20069' && distance(town,townsByCode.get('20069')) < (15/111)**2 ? '<p class="wrap">'+link('/gipuzkoa/donostia-san-sebastian/#trabajos','Reparación cercana de una placa Golmar en Donostia')+'</p>' : '')
    +(localCases ? band('Casos de comunidades en '+town.name,localCases) : '')
    +localPreparation(town,focus,heading)
    +band('Instalar un videoportero o reparar el portero en '+town.name,

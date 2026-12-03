@@ -347,15 +347,18 @@ const areaCards = (limit = 3, includeAll = false) => '<div class="cards areas">'
   +townLinks(area.main.slice(0,limit))+more
   +(remaining.length ? '<p>'+link('/'+area.slug+'/#municipios','Ver todos los municipios de '+area.name+' →')+'</p>' : '')+'</article>';
 }).join('') + '</div>';
-const jobCards = (cards, showCaseLink = false) => cards.length ? '<div class="cards job-cards">' + cards.map(j => '<article>' + ((showCaseLink || !j.galeria) && j.path ? '<img class="job-img" loading="lazy" decoding="async" src="/' + esc(j.path) + '" alt="' + esc(j.alt) + '">' : '') + '<p class="eyebrow">' + esc(j.municipio) + ' · ' + (j.tipo === 'antenas' ? 'Antenas' : 'Porteros y videoporteros') + '</p>' + (j.estado ? '<p class="work-state">'+esc(j.estado)+'</p>' : '') + '<h3>' + esc(j.titulo) + '</h3><p>' + esc(j.descripcion) + '</p>'
+const jobCards = (cards, showCaseLink = false, currentGuide = '') => cards.length ? '<div class="cards job-cards">' + cards.map(j => '<article>' + ((showCaseLink || !j.galeria) && j.path ? '<img class="job-img" loading="lazy" decoding="async" src="/' + esc(j.path) + '" alt="' + esc(j.alt) + '">' : '') + '<p class="eyebrow">' + esc(j.municipio) + ' · ' + (j.tipo === 'antenas' ? 'Antenas' : 'Porteros y videoporteros') + '</p>' + (j.estado ? '<p class="work-state">'+esc(j.estado)+'</p>' : '') + '<h3>' + esc(j.titulo) + '</h3><p>' + esc(j.descripcion) + '</p>'
  + (!showCaseLink && j.galeria ? j.galeria.map(({foto,alt}) => {
    const url = '/fotos-trabajos/'+j.tipo+'/'+esc(foto);
    return '<figure><a href="'+url+'"><img class="job-img" loading="lazy" decoding="async" src="'+url+'" alt="'+esc(alt)+'"></a><figcaption>'+esc(alt)+'</figcaption></figure>';
  }).join('') : '')
+ + (j.foto === 'los-corrales-de-buelna-comelit-1210a.webp' && currentGuide !== 'videoportero-no-enciende-fuente-alimentacion' ? '<p>'+link('/guias/videoportero-no-enciende-fuente-alimentacion/','Qué revisar cuando el videoportero no enciende')+'</p>' : '')
  + (showCaseLink ? '<p>'+link('/trabajos/#'+jobAnchor(j),'Ver trabajo en '+j.municipio+' →')+'</p>' : '')
  + '</article>').join('') + '</div>' : '';
 const featuredPlaces = [...new Set(jobs.map(job => job.municipio))].slice(0,8);
-const featuredJobs = featuredPlaces.map(place => jobs.find(job => job.municipio === place));
+const corralesJob = jobs.find(job => job.foto === 'los-corrales-de-buelna-comelit-1210a.webp');
+if (!corralesJob) throw new Error('Falta la fotografía de la reparación Comelit en Los Corrales de Buelna');
+const featuredJobs = [corralesJob,...featuredPlaces.map(place => jobs.find(job => job.municipio === place)).filter(job => job !== corralesJob)];
 const serviceImages = read('data/fotos-servicio.json');
 const equipmentPhoto = (name, eager = false) => {
  const {alt,ancho,alto} = serviceImages[name];
@@ -503,7 +506,7 @@ for (const guide of guias) {
   '<article class="wrap guide-article"><div class="guide-heading"><p class="eyebrow">Guía de Videoportero Conecta</p><h1>'+esc(guide.title)+'</h1><p class="lede">'+esc(guide.description)+'</p></div>'
   +'<nav class="guide-toc" aria-label="Contenido de la guía"><h2>En esta guía</h2><ul>'+guide.sections.map(section => '<li>'+link('#'+section.id,section.title)+'</li>').join('')+'</ul></nav>'
   +guide.sections.map(section => '<section id="'+section.id+'"><h2>'+esc(section.title)+'</h2>'+section.body+'</section>').join('')
-  +(examples.length ? '<section><h2>Trabajos relacionados con esta guía</h2>'+jobCards(examples,true)+'<ul class="guide-local-links">'+localLinks+'</ul></section>' : '')
+  +(examples.length ? '<section><h2>Trabajos relacionados con esta guía</h2>'+jobCards(examples,true,guide.id)+'<ul class="guide-local-links">'+localLinks+'</ul></section>' : '')
   +'<section><h2>Consulta sobre tu instalación</h2><p>Envía el municipio, una foto del equipo y lo que necesitas reparar o mejorar.</p><p>'+link(requestPath('',false,guide.service),'Preparar la consulta')+' · '+link('/servicios/'+guide.service+'/','Consultar el servicio relacionado')+' · '+link('/guias/','Ver otras guías')+'</p>'+contact('',guide.service==='antenas' ? 'una antena' : 'un portero o videoportero')+'</section></article>',
   {trail:[['/guias/','Guías'],['',guide.title]],contactService:guide.service==='antenas' ? 'una antena' : 'un portero o videoportero',image:guide.service==='antenas' ? 'assets/fotos-servicio/tdt-y-parabolicas.webp' : undefined});
 }
@@ -561,7 +564,7 @@ for (const [id,name,copy,detail] of servicios) {
   : '';
  const advice = asesoramientoServicios[id] || [];
  const serviceJobPhotos = id === 'instalacion' ? ['alcala-tegui-serie-8.webp','portugalete-golmar-supra-dos-accesos.webp']
-  : id === 'reparacion' ? ['barakaldo-reparacion-grupo-fonico-tegui-egf1.webp','sondika-reparacion-grupo-fonico-fermax.webp']
+  : id === 'reparacion' ? ['los-corrales-de-buelna-comelit-1210a.webp','barakaldo-reparacion-grupo-fonico-tegui-egf1.webp','sondika-reparacion-grupo-fonico-fermax.webp']
   : id === 'wifi' ? ['tafalla-fermax-duox-wifi.webp']
   : id === 'llaveros' ? ['bilbao-tegui-acceso-comunidad.webp','sondika-tegui-lector-fermax.webp','portugalete-golmar-supra-dos-accesos.webp'] : [];
  const serviceJobs = serviceJobPhotos.map(photo=>jobs.find(job=>job.foto===photo));
@@ -584,6 +587,11 @@ const weatherLocations = read('data/aemet-alava.json');
 const campezo = townsByCode.get('01017');
 const campezoNearby = towns.filter(t => t.area === campezo.area && t !== campezo)
  .sort((a,b) => distance(campezo,a)-distance(campezo,b)).slice(0,5);
+const corrales = townsByCode.get('39025');
+if (!corrales?.entry) throw new Error('Falta la ficha de Los Corrales de Buelna');
+const corralesNearby = towns.filter(t => t.entry && t.area === corrales.area && t !== corrales && distance(corrales,t) <= (20/111)**2)
+ .sort((a,b) => distance(corrales,a)-distance(corrales,b));
+const corralesNeighbourLinks = corralesNearby.length ? '<p><strong>Servicio en poblaciones próximas:</strong></p>'+list(corralesNearby.slice(0,8).map(t => '<li>'+link(t.path+'#trabajo-cercano-comelit','Reparación de videoporteros en '+t.name)+'</li>')) : '';
 const artziniega = townsByCode.get('01004');
 const antennaNeighbours = towns.filter(t => t.entry && t !== artziniega && distance(artziniega,t) <= (15/111)**2)
  .sort((a,b) => distance(artziniega,a)-distance(artziniega,b));
@@ -699,7 +707,10 @@ for (const area of areaList) {
   page(town.path,title,description,
    hero(area.name,title,focus?.intro || advice,town.name,'un portero o videoportero','hero-local')
    +'<nav class="wrap province-nav" aria-label="Servicios en '+esc(town.name)+'">'+link('#instalacion-reparacion','Instalación y reparación')+(localJobs.length ? link('#trabajos','Trabajos en '+town.name) : '')+(antenas[town.code] ? link('#antenas','Antenista en '+town.name) : '')+link(requestPath(town.name),'Pedir presupuesto')+'</nav>'
-   +(localJobs.length ? band('Trabajos documentados en '+town.name,jobCards(localJobs.filter(j=>j.tipo==='porteros'))+jobCards(localJobs.filter(j=>j.tipo==='antenas')),'trabajos') : '')
+   +(localJobs.length ? band('Trabajos documentados en '+town.name,jobCards(localJobs.filter(j=>j.tipo==='porteros'))+jobCards(localJobs.filter(j=>j.tipo==='antenas'))+(town===corrales ? corralesNeighbourLinks : ''),'trabajos') : '')
+   +(corralesNearby.includes(town) ? band('Reparación de videoportero cerca de '+town.name,
+     '<p class="readable">Intervención fotografiada en Los Corrales de Buelna, municipio cercano a '+esc(town.name)+'.</p>'
+     +jobCards([corralesJob],true)+'<p>'+link(corrales.path+'#trabajos','Ver la sustitución de la fuente Comelit en Los Corrales de Buelna')+' · '+link(requestPath(town.name,false,'reparacion'),'Consultar una avería en '+town.name)+'</p>','trabajo-cercano-comelit') : '')
    +(town === artziniega ? band('Servicio de antenista cerca de Artziniega',
      '<p>Si buscas un antenista en los alrededores, selecciona tu municipio para consultar el desplazamiento y pedir una revisión.</p>'+list(antennaNeighbours.map(t => '<li>'+link(t.path+'#antena-cercana',t.name)+'</li>')))
      : antennaArea ? band('¿Ha dejado de verse la TDT después del viento en '+town.name+'?',
@@ -716,7 +727,7 @@ for (const area of areaList) {
      +'<article id="reparacion-portero"><h3>Reparación de portero automático</h3><p>Si el telefonillo no suena, se oye en un solo sentido o la puerta no abre, comprueba si otro vecino tiene el mismo problema. Ese detalle ayuda a localizar la avería en la vivienda o en el equipo común.</p><p>'+link(requestPath(town.name,false,'reparacion'),'Consultar avería del portero')+'</p></article>'
      +'<article id="reparacion-videoportero"><h3>Reparación de videoportero</h3><p>Si el monitor suena pero la pantalla queda negra, indica si sigues oyendo a la visita. En portales con dos entradas, dinos desde qué placa falla la imagen.</p><p>'+link('/guias/videoportero-sin-imagen-oscura/','Qué comprobar si falla la imagen')+' · '+link(requestPath(town.name,false,'reparacion'),'Pedir revisión del videoportero')+'</p></article></div>'
      +(localJobs.some(job => job.tipo === 'porteros') ? '<p>'+link('#trabajos','Ver trabajos de porteros en '+town.name)+'</p>'
-       : referenceJob && !nearbyJobPlaces.length ? '<p>Ejemplo en '+esc(reference.name)+' ('+esc(area.name)+'): '+link('/trabajos/#'+jobAnchor(referenceJob),referenceJob.titulo)+'</p>' : ''),'instalacion-reparacion')
+       : referenceJob && referenceJob !== (corralesNearby.includes(town) ? corralesJob : null) && !nearbyJobPlaces.length ? '<p>Ejemplo en '+esc(reference.name)+' ('+esc(area.name)+'): '+link('/trabajos/#'+jobAnchor(referenceJob),referenceJob.titulo)+'</p>' : ''),'instalacion-reparacion')
    +(area.slug === 'madrid' ? band('Apertura del portal con llavero en '+town.name,
      '<p class="readable">¿Queréis abrir el portal con una llave de proximidad y seguir atendiendo las visitas desde casa? Enviad una foto del videoportero y de la puerta. Así podemos valorar si la comunidad puede añadir un lector a la instalación actual.</p>'
      +'<p class="readable">Para preparar el presupuesto, indicad cuántas puertas queréis controlar, quién necesita acceso a cada una y cuántos llaveros hacen falta. Conviene acordar también quién podrá dar de baja un llavero perdido.</p>'

@@ -2,6 +2,7 @@
 // Los códigos se contrastan con el directorio municipal antes de generar las fichas.
 import { fichasMadrid } from './ampliacion-madrid.mjs';
 import { fichasCantabria } from './ampliacion-cantabria.mjs';
+import { fichasCantabriaBuelna } from './ampliacion-cantabria-buelna.mjs';
 const records = [
  ['48084','Sestao','reparacion','Recuperar la llamada sin renovar todo el portal',
   'En Sestao reparamos porteros automáticos y videoporteros de viviendas y comunidades. Antes de cambiar la placa, comprobamos si la falta de llamada afecta a un piso, a varios pulsadores o a todo el edificio.',
@@ -141,3 +142,4 @@ export function registerExpansion(items) {
 registerExpansion(records);
 registerExpansion(fichasMadrid);
 registerExpansion(fichasCantabria);
+registerExpansion(fichasCantabriaBuelna);

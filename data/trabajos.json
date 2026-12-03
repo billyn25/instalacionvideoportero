@@ -362,5 +362,14 @@
     "alt": "Antena de TDT y caja blanca del previo fijadas al mástil sobre un tejado de teja en Santoña",
     "tipo": "antenas",
     "estado": "Instalación realizada"
+  },
+  {
+    "municipio": "Los Corrales de Buelna",
+    "titulo": "Cambio de fuente de alimentación Comelit 1210A en Los Corrales de Buelna",
+    "descripcion": "Sustituimos la fuente de alimentación Comelit, referencia 1210A, de una instalación de videoportero en Los Corrales de Buelna (Cantabria). La fotografía muestra la fuente instalada en el cuadro, junto al circuito identificado como videoportero. Si un portero deja de funcionar, conviene comprobar la alimentación y la compatibilidad del sistema antes de valorar el cambio de otros equipos.",
+    "foto": "los-corrales-de-buelna-comelit-1210a.webp",
+    "alt": "Fuente de alimentación Comelit Art. 1210A en el cuadro de un videoportero de Los Corrales de Buelna, Cantabria",
+    "tipo": "porteros",
+    "estado": "Sustitución realizada"
   }
 ]

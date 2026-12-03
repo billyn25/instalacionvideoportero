@@ -438,5 +438,445 @@
       -3.46447,
       43.25653
     ]
+  },
+  {
+    "code": "39003",
+    "destination": "Anievas",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 131.3,
+    "sourceDrivingMinutes": 107.9,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -4.00728,
+      43.20261
+    ]
+  },
+  {
+    "code": "39004",
+    "destination": "Arenas de Iguña",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 136.8,
+    "sourceDrivingMinutes": 104.6,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -4.04881,
+      43.18558
+    ]
+  },
+  {
+    "code": "39009",
+    "destination": "Bárcena de Cicero",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 70.1,
+    "sourceDrivingMinutes": 57.7,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -3.52292,
+      43.42461
+    ]
+  },
+  {
+    "code": "39010",
+    "destination": "Bárcena de Pie de Concha",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 144.3,
+    "sourceDrivingMinutes": 109.7,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -4.05811,
+      43.1255
+    ]
+  },
+  {
+    "code": "39018",
+    "destination": "Cartes",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 120.0,
+    "sourceDrivingMinutes": 91.0,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -4.07009,
+      43.32348
+    ]
+  },
+  {
+    "code": "39019",
+    "destination": "Castañeda",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 105.2,
+    "sourceDrivingMinutes": 79.8,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -3.93,
+      43.31019
+    ]
+  },
+  {
+    "code": "39021",
+    "destination": "Cieza",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 133.9,
+    "sourceDrivingMinutes": 103.5,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -4.09672,
+      43.22106
+    ]
+  },
+  {
+    "code": "39026",
+    "destination": "Corvera de Toranzo",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 119.8,
+    "sourceDrivingMinutes": 95.3,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -3.93928,
+      43.21258
+    ]
+  },
+  {
+    "code": "39027",
+    "destination": "Campoo de Enmedio",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 162.6,
+    "sourceDrivingMinutes": 120.9,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -4.14731,
+      42.98633
+    ]
+  },
+  {
+    "code": "39028",
+    "destination": "Entrambasaguas",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 81.1,
+    "sourceDrivingMinutes": 65.2,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -3.68306,
+      43.37906
+    ]
+  },
+  {
+    "code": "39040",
+    "destination": "Marina de Cudeyo",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 89.8,
+    "sourceDrivingMinutes": 71.2,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -3.75711,
+      43.41869
+    ]
+  },
+  {
+    "code": "39041",
+    "destination": "Mazcuerras",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 133.3,
+    "sourceDrivingMinutes": 101.2,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -4.20925,
+      43.29858
+    ]
+  },
+  {
+    "code": "39044",
+    "destination": "Miengo",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 113.4,
+    "sourceDrivingMinutes": 87.8,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -3.99297,
+      43.42728
+    ]
+  },
+  {
+    "code": "39046",
+    "destination": "Molledo",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 140.6,
+    "sourceDrivingMinutes": 106.9,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -4.04197,
+      43.1495
+    ]
+  },
+  {
+    "code": "39054",
+    "destination": "Polanco",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 116.6,
+    "sourceDrivingMinutes": 88.3,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -4.01822,
+      43.38469
+    ]
+  },
+  {
+    "code": "39056",
+    "destination": "Puente Viesgo",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 109.4,
+    "sourceDrivingMinutes": 84.6,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -3.96422,
+      43.29894
+    ]
+  },
+  {
+    "code": "39061",
+    "destination": "Ribamontán al Mar",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 91.6,
+    "sourceDrivingMinutes": 74.2,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -3.68106,
+      43.45131
+    ]
+  },
+  {
+    "code": "39069",
+    "destination": "San Felices de Buelna",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 118.8,
+    "sourceDrivingMinutes": 94.8,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -4.05014,
+      43.27467
+    ]
+  },
+  {
+    "code": "39078",
+    "destination": "Santiurde de Toranzo",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 117.7,
+    "sourceDrivingMinutes": 95.3,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -3.94164,
+      43.23853
+    ]
+  },
+  {
+    "code": "39099",
+    "destination": "Villaescusa",
+    "origin": "Bilbao",
+    "originCode": "48020",
+    "sourceRoadKm": 97.2,
+    "sourceDrivingMinutes": 75.5,
+    "sourceUrl": "https://router.project-osrm.org/table/v1/driving/-2.92346,43.26422;-4.00728,43.20261;-4.04881,43.18558;-3.52292,43.42461;-4.05811,43.1255;-4.07009,43.32348;-3.93,43.31019;-4.09672,43.22106;-3.93928,43.21258;-4.14731,42.98633;-3.68306,43.37906;-3.75711,43.41869;-4.20925,43.29858;-3.99297,43.42728;-4.04197,43.1495;-4.01822,43.38469;-3.96422,43.29894;-3.68106,43.45131;-4.05014,43.27467;-3.94164,43.23853;-3.85664,43.37033?sources=0&annotations=distance,duration",
+    "sourceProvider": "OSRM / OpenStreetMap",
+    "sourceMode": "car",
+    "accessRoads": [],
+    "accessSources": [],
+    "checkedAt": "2026-12-03",
+    "originCoordinates": [
+      -2.92346,
+      43.26422
+    ],
+    "destinationCoordinates": [
+      -3.85664,
+      43.37033
+    ]
   }
 ]

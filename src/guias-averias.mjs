@@ -1,5 +1,28 @@
 export const guiasAverias = [
   {
+    id: 'videoportero-no-enciende-fuente-alimentacion',
+    title: 'El videoportero no enciende: ¿puede fallar la fuente de alimentación?',
+    description: 'Qué observar cuando el videoportero queda apagado, cómo distinguir una avería de alimentación compartida de un fallo en una vivienda y qué datos necesita el técnico.',
+    match: /fuente|alimentaci[oó]n|sin corriente|no enciende|apagado|apag[oó]n/i,
+    service: 'reparacion',
+    photos: ['los-corrales-de-buelna-comelit-1210a.webp'],
+    sections: [
+      { id: 'alcance', title: '¿Está apagado todo el portal o solo tu monitor?', body: `
+        <p>El monitor puede tener la pantalla apagada mientras está en reposo. Comprueba con otra persona si responde al pulsar tu vivienda desde la placa y si aparece el menú habitual. Si no hay respuesta, pregunta si otra vivienda recibe llamadas del mismo portal.</p>
+        <ul><li><strong>La placa y varios terminales no responden:</strong> interesa comprobar la alimentación y la distribución del sistema.</li><li><strong>Únicamente falla una vivienda:</strong> el técnico valorará también su terminal y el tramo de instalación que le corresponde.</li><li><strong>El sistema se reinicia o pierde funciones:</strong> anota qué ocurre y cuándo, sin intentar reproducirlo manipulando el equipo.</li></ul>
+        <p>Estas señales permiten acotar la incidencia, pero no identifican por sí solas la pieza defectuosa.</p>` },
+      { id: 'tras-apagon', title: 'Si se ha producido un corte de luz', body: `
+        <p>Indica cuándo se interrumpió el suministro, cuándo volvió y si entonces dejó de funcionar el videoportero. Si hay otras instalaciones del portal afectadas, coméntalo también. No abras cuadros eléctricos, no puentees bornes y no manipules el alimentador ni sus protecciones.</p>
+        <p>Si detectas olor a quemado, humo, calor anormal o agua en el cuadro, aléjate de la zona y avisa de inmediato a un profesional. Ante un peligro inmediato, llama al 112.</p>` },
+      { id: 'recambio', title: 'Por qué no vale cualquier fuente de alimentación', body: `
+        <p>La referencia exacta, la familia de videoportero y los equipos conectados determinan qué alimentador resulta compatible. Que dos fuentes tengan un aspecto parecido o pertenezcan a la misma marca no basta para decidir la sustitución.</p>
+        <p>Si el equipo tiene una referencia visible sin desmontar nada, puedes fotografiarla junto con la placa del portal y el monitor. En Los Corrales de Buelna hemos documentado la sustitución de una fuente Comelit Art. 1210A; la fotografía permite reconocer esa referencia, no diagnosticar otras instalaciones.</p>` },
+      { id: 'visita', title: 'Qué información ayuda a resolver la avería', body: `
+        <ul><li>Municipio y número de portales o entradas afectados.</li><li>Marca y referencia visible de los equipos.</li><li>Si el fallo empezó tras un corte eléctrico o de manera intermitente.</li><li>Si fallan las llamadas, la imagen, la conversación o también la apertura normal de la puerta.</li></ul>
+        <p>La revisión debe confirmar la causa y la compatibilidad del recambio antes de intervenir. Pide que el presupuesto identifique el elemento a sustituir y las comprobaciones de funcionamiento previstas.</p>` },
+    ],
+  },
+  {
     id: 'portero-llama-pero-no-abre-puerta',
     title: 'El portero llama, pero no abre la puerta',
     description: 'Qué observar cuando el telefonillo recibe llamadas y no abre el portal: botón, cerradero, viviendas afectadas y datos útiles para pedir una reparación.',

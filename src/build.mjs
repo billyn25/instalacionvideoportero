@@ -28,6 +28,10 @@ for (const code of [...Object.keys(antenasPaisVasco),...Object.keys(antenasAmpli
 Object.assign(guiasAntenasPorMunicipio,guiasAntenasCantabria);
 servicioProvincial.madrid=['Porteros, videoporteros y antenas con salida desde San Sebastián de los Reyes','Para una comunidad de Madrid, revisamos la placa, el número de viviendas, los accesos y el cableado antes de comparar reparación y renovación. En una vivienda individual se concreta dónde atender y qué puerta abrir. Si también falla la televisión, indica si afecta a una toma o a varias viviendas para preparar la revisión de antena y distribución.','placa-comunitaria'];
 
+servicioProvincial["leon"]=["Instalación y reparación de porteros en León","Para viviendas con entradas separadas, interesa medir la distancia entre la puerta y el punto de atención. En comunidades se identifican las escaleras y los accesos antes de presupuestar el cableado.","videoportero-golmar-exterior"];
+servicioProvincial["la-rioja"]=["Instalación y reparación de porteros en La Rioja","Cuando falla el sonido del portal, primero se comprueba si la llamada y la apertura siguen funcionando. Para renovar una comunidad se estudian el grupo fónico, la placa y la línea de cada vivienda.","placa-en-revision"];
+servicioProvincial["palencia"]=["Instalación y reparación de porteros en Palencia","Si la avería es intermitente, anota cuándo ocurre y qué vecinos están afectados. Revisamos la alimentación y conexiones antes de decidir si es necesario cambiar el equipo completo.","cableado-de-placa"];
+servicioProvincial["valladolid"]=["Instalación y reparación de porteros en Valladolid","Para modernizar un portal con cámara o llaveros, hay que inventariar las entradas, los monitores y el cerradero. Se comprueba la compatibilidad para evitar sustituir componentes que funcionan.","videoportero-tegui-comunidad"];
 const root = new URL('../', import.meta.url);
 const file = path => new URL(path, root);
 const read = path => JSON.parse(readFileSync(file(path), 'utf8'));
@@ -44,7 +48,7 @@ const referenceEntries = ['bizkaia-alava', 'gipuzkoa-navarra', 'asturias-burgos-
  .flatMap(group => Object.entries(read('data/referencias-'+group+'.json')));
 const localReferences = Object.fromEntries(referenceEntries);
 if (referenceEntries.length !== Object.keys(localReferences).length) throw new Error('Hay referencias locales duplicadas');
-const extendedRoutes = [...read('data/rutas-madrid-bizkaia.json'), ...read('data/rutas-alava.json'), ...read('data/rutas-gipuzkoa.json'), ...read('data/rutas-asturias.json')];
+const extendedRoutes = [...read('data/rutas-madrid-bizkaia.json'), ...read('data/rutas-alava.json'), ...read('data/rutas-gipuzkoa.json'), ...read('data/rutas-asturias.json'), ...read('data/rutas-nuevas-provincias.json')];
 const extendedCodes = new Set(extendedRoutes.map(route => route.code));
 for (const route of extendedRoutes) {
  const {code,destination,capital,origin} = route;
@@ -107,6 +111,10 @@ const contactFor = place => madridKeys.has(slug(place || '')) ? contacts.madrid 
 const originFor = place => place ? contactFor(place).origin : 'Bilbao y, para Madrid, San Sebastián de los Reyes';
 const wa = (place, service = 'un portero o videoportero') => 'https://wa.me/'+contactFor(place).mobile+'?text=' + encodeURIComponent('Hola, necesito ayuda con ' + service + (place ? ' en ' + place : '') + '. Quiero consultar la disponibilidad y el coste del desplazamiento desde '+originFor(place)+' antes de concertar la visita.');
 const areas = {
+ '24': {name:"León",slug:"leon",intro:"Instalación y reparación de porteros automáticos, videoporteros, control de acceso y antenas en León, el Bierzo, Astorga y La Bañeza. Visitas concertadas desde Bilbao, para viviendas y comunidades."},
+ '26': {name:"La Rioja",slug:"la-rioja",intro:"Instalación y reparación de porteros automáticos, videoporteros, control de acceso y antenas en Logroño, Haro, Nájera y la Rioja Baja. Visitas concertadas desde Bilbao, para viviendas y comunidades."},
+ '34': {name:"Palencia",slug:"palencia",intro:"Instalación y reparación de porteros automáticos, videoporteros, control de acceso y antenas en Palencia, Aguilar de Campoo, Guardo y el Cerrato. Visitas concertadas desde Bilbao, para viviendas y comunidades."},
+ '47': {name:"Valladolid",slug:"valladolid",intro:"Instalación y reparación de porteros automáticos, videoporteros, control de acceso y antenas en Valladolid, Medina del Campo, Tordesillas y su entorno. Visitas concertadas desde Bilbao, para viviendas y comunidades."},
  '28': {name:'Madrid',slug:'madrid',intro:'Instalación y reparación de porteros automáticos, videoporteros y antenas en Madrid capital y sus municipios. Salimos desde San Sebastián de los Reyes y concertamos cada visita con el desplazamiento acordado. Teléfono de Madrid: 614 78 99 45.'},
  '39': {name:'Cantabria', slug:'cantabria', intro:'Instalación y reparación de porteros automáticos, videoporteros y antenas en Santander, Torrelavega, Castro Urdiales y otros municipios de Cantabria. Atendemos viviendas y comunidades con visita concertada desde Bilbao.'},
  '50': {name:'Zaragoza', slug:'zaragoza', intro:'Instalación y reparación de porteros y videoporteros en Zaragoza capital. Atendemos viviendas y portales de comunidades.'},
@@ -118,7 +126,7 @@ const areas = {
  '09': {name:'Burgos', slug:'burgos', intro:'Atendemos Burgos capital, Miranda de Ebro, Aranda de Duero, las Merindades y otros municipios. Revisamos la instalación antes de decidir si conviene reparar un terminal o renovar la placa.'},
  '33': {name:'Asturias', slug:'asturias', intro:'Trabajamos en el área central, el oriente y municipios del occidente. En viviendas con la cancela separada, comprobamos la distancia, el cableado y el tipo de cierre antes de instalar el videoportero.'},
 };
-const areaList = ['48','20','01','28','31','09','33','40','39','50'].map(code => areas[code]);
+const areaList = ['48','20','01','28','31','09','33','40','39','50','26','24','34','47'].map(code => areas[code]);
 const areaNames = areaList.map(area => area.name);
 const coverage = new Intl.ListFormat('es').format(areaNames);
 const towns = municipalityData.map(([code, official, population, lat, lon]) => {
@@ -143,7 +151,7 @@ for (const area of areaList) {
  area.towns = towns.filter(t => t.area === area);
  area.main = area.towns.filter(t => t.entry).sort((a,b) => b.population-a.population);
  const oldCenters = area.main.filter(t => !extendedCodes.has(t.code));
- for (const town of area.main.filter(t => extendedCodes.has(t.code))) {
+ for (const town of area.main.filter(t => extendedCodes.has(t.code) && oldCenters.length)) {
   const oldCenter = oldCenters.reduce((a,b) => distance(town,a) < distance(town,b) ? a : b);
   (previousNearby[oldCenter.code] ||= []).push(town.code);
  }
@@ -642,6 +650,10 @@ const installationSearch = {
  asturias: ['Instalación de videoporteros y reparación de porteros en Asturias', 'Instalación en portales y viviendas con cancela. Consulta el servicio en Oviedo, Gijón y el resto de Asturias y acuerda el desplazamiento desde Bilbao.'],
 };
 const provincialGuideIds = {
+ 'leon': ['reparar-o-cambiar-portero','cambiar-telefonillo-videoportero'],
+ 'la-rioja': ['reparar-o-cambiar-portero','cambiar-telefonillo-videoportero'],
+ 'palencia': ['reparar-o-cambiar-portero','cambiar-telefonillo-videoportero'],
+ 'valladolid': ['reparar-o-cambiar-portero','cambiar-telefonillo-videoportero'],
  bizkaia: ['portero-no-suena-no-se-oye','reparar-o-cambiar-portero'],
  gipuzkoa: ['cambiar-telefonillo-videoportero','videoportero-dos-hilos-ip-wifi'],
  alava: ['portero-llama-pero-no-abre-puerta','reparar-o-cambiar-portero'],

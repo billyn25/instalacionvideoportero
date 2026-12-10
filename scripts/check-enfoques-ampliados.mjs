@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { extendedFocus, editorialTownCodes } from '../src/enfoques-municipios-ampliados.mjs';
+const root = new URL('../',import.meta.url);
+const read = path=>JSON.parse(readFileSync(new URL(path,root),'utf8'));
+const provinces = {'01':'alava','20':'gipuzkoa','24':'leon','26':'la-rioja','28':'madrid','33':'asturias','34':'palencia','47':'valladolid','48':'bizkaia'};
+const datasets = ['madrid-bizkaia','alava','gipuzkoa','asturias','nuevas-provincias'];
+const routes = datasets.flatMap(name=>read('data/rutas-'+name+'.json'));
+const pop = new Map(read('data/municipios.json').map(([code,,population])=>[code,population]));
+const newCodes = read('data/rutas-nuevas-provincias.json').map(x=>x.code);
+const slug=name=>name.toLowerCase().normalize('NFD').replace(/\p{Mark}/gu,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const unescape=text=>text.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>');
+const allIntro = new Set(), allContexts = new Set(), topics = new Map();
+assert.equal(routes.length,459);
+for (const code of newCodes) assert(editorialTownCodes.includes(code),'Falta enfoque editorial de nueva provincia: '+code);
+for (const route of routes) {
+  const focus=extendedFocus(route,pop.get(route.code));
+  const file = 'dist/'+provinces[route.code.slice(0,2)]+'/'+slug(route.destination)+'/index.html';
+  const html=unescape(readFileSync(new URL(file,root),'utf8'));
+  const section=html.match(/id="preparar-visita"[\s\S]*?<\/section>/)?.[0];
+  assert(section, 'No existe preparación de visita: '+file);
+  assert(html.includes(focus.intro), 'Falta introducción: '+file);
+  assert(section.includes(focus.heading),'Falta encabezado: '+file);
+  for (const p of focus.paragraphs) assert(section.includes(p), 'Falta orientación: '+file);
+  for (const q of focus.questions) assert(section.includes(q), 'Falta pregunta: '+file);
+  assert(focus.guideIds.some(id=>html.includes('/guias/'+id+'/')), 'Falta guía relacionada: '+file);
+  assert(!section.includes('La foto de la placa y del terminal ayuda a identificar el sistema.'),'Conserva texto genérico: '+file);
+  assert(focus.paragraphs[1].includes(route.destination),'Falta contexto municipal: '+file);
+  allIntro.add(focus.intro); allContexts.add(focus.paragraphs[1]);
+  topics.set(focus.heading,(topics.get(focus.heading)||0)+1);
+}
+assert.equal(allIntro.size,459);
+assert.equal(allContexts.size,459);
+assert(topics.size>=12);
+console.log('Enfoques: '+routes.length+' fichas, '+editorialTownCodes.length+' escenarios editoriales, '+topics.size+' temas de orientación.');
+console.log(Object.fromEntries(topics));

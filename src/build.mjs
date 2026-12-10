@@ -8,6 +8,7 @@ import { guiasAverias } from './guias-averias.mjs';
 import { comunidades } from './comunidades.mjs';
 import { solicitudFormulario } from './solicitud.mjs';
 import { enfoquesLocales } from './enfoque-local.mjs';
+import { extendedFocus } from './enfoques-municipios-ampliados.mjs';
 import { enfoquesBizkaiaAlava } from './enfoques-bizkaia-alava.mjs';
 import { enfoquesGipuzkoaNavarra } from './enfoques-gipuzkoa-navarra.mjs';
 import { enfoquesAsturiasBurgosSegovia } from './enfoques-asturias-burgos-segovia.mjs';
@@ -15,6 +16,7 @@ import { enfoquesBizkaiaCantabria } from './enfoques-bizkaia-cantabria.mjs';
 import { asesoramientoServicios } from './asesoramiento.mjs';
 import { antenasServicio, guiasAntenasPorMunicipio } from './antenas-servicio.mjs';
 import { renderFooter } from './footer.mjs';
+import { photoLink } from './photo-gallery.mjs';
 import { nuevasFichas, enfoquesAmpliacion, antenasAmpliacion } from './ampliacion-local.mjs';
 import { antenasPaisVasco } from './antenas-pais-vasco.mjs';
 import { antenasCantabriaExistentes, guiasAntenasCantabria, orientacionCantabria } from './ampliacion-cantabria.mjs';
@@ -50,14 +52,19 @@ const localReferences = Object.fromEntries(referenceEntries);
 if (referenceEntries.length !== Object.keys(localReferences).length) throw new Error('Hay referencias locales duplicadas');
 const extendedRoutes = [...read('data/rutas-madrid-bizkaia.json'), ...read('data/rutas-alava.json'), ...read('data/rutas-gipuzkoa.json'), ...read('data/rutas-asturias.json'), ...read('data/rutas-nuevas-provincias.json')];
 const extendedCodes = new Set(extendedRoutes.map(route => route.code));
+const extendedPopulation = new Map(read('data/municipios.json').map(([code,,population]) => [code,population]));
 for (const route of extendedRoutes) {
  const {code,destination,capital,origin} = route;
+ if (!extendedPopulation.has(code) || localFocus[code]) throw new Error('Enfoque ampliado sin municipio o duplicado: '+code);
  if (fichas[code]) throw new Error('Ficha municipal duplicada: '+code);
  const arrival = capital && capital !== destination ? ' La ruta toma como referencia '+capital+'.' : '';
  fichas[code] = [destination,'Instalación y reparación en '+destination,
   'Para revisar el portero o instalar un videoportero en '+destination+', salimos desde '+origin+'.'+arrival+' Indica la dirección del portal para concretar el desplazamiento y el acceso a las viviendas.'];
  antenas[code] = 'Atendemos avisos de antena en '+destination+'. Al pedir visita, indica si los cortes afectan al mismo canal en varias viviendas o a una sola toma, para preparar la revisión de la instalación.';
  guiasAntenasPorMunicipio[code] = ['tdt-pixelada-pierde-canales','averia-television-comunidad'];
+ const focus = extendedFocus(route,extendedPopulation.get(code));
+ localFocus[code] = focus;
+ focusEntries.push([code,focus]);
 }
 const finalCantabriaRoutes = read('data/rutas-cantabria-final.json');
 const finalCantabriaCodes = new Set(finalCantabriaRoutes.map(route => route.code));
@@ -83,7 +90,7 @@ for (const [code, focus] of focusEntries) {
   throw new Error('Enfoque local incompleto o incorrecto: '+code);
  }
 }
-for (const code of Object.keys(fichas)) if (!localFocus[code] && !extendedCodes.has(code)) throw new Error('Falta el enfoque local de '+code);
+for (const code of Object.keys(fichas)) if (!localFocus[code]) throw new Error('Falta el enfoque local de '+code);
 for (const [code, reference] of referenceEntries) {
  if (!fichas[code] || !reference.heading || !reference.text || !Array.isArray(reference.zones) || !reference.streets?.length
   || !reference.postalCodes?.length || reference.postalCodes.some(value => !/^\d{5}$/.test(value))
@@ -327,6 +334,7 @@ function page(path, title, description, body, {place='',trail=[],index=true,serv
 ${indexable && canonical ? '<link rel="canonical" href="' + esc(canonical) + '">' : ''}<meta name="robots" content="${indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'}">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="${brand}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${esc(origin+'/'+image)}">
 <meta name="theme-color" content="#f8f7f3"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/site.css">${styles.map(style=>'<link rel="stylesheet" href="'+esc(style)+'">').join('')}<script defer src="/assets/buscar.js"></script>
+${body.includes('data-photo-viewer') ? '<link rel="stylesheet" href="/assets/gallery.css"><script defer src="/assets/gallery.js"></script>' : ''}
 <script type="application/ld+json">${JSON.stringify(structured)}</script></head><body><a class="skip" href="#contenido">Saltar al contenido</a>
 <header><div class="wrap top">${logo}<nav class="desktop-nav" aria-label="Principal">${primaryLinks}</nav>
 <details class="mobile-menu" name="mobile-tools" data-mobile-panel><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-bars" d="M4 6h16M4 12h16M4 18h16"/><path class="menu-close" d="m6 6 12 12M6 18 18 6"/></svg>Menú</summary><nav aria-label="Menú principal">${primaryLinks}</nav></details></div></header>
@@ -358,10 +366,10 @@ const areaCards = (limit = 3, includeAll = false) => '<div class="cards areas">'
   +townLinks(area.main.slice(0,limit))+more
   +(remaining.length ? '<p>'+link('/'+area.slug+'/#municipios','Ver todos los municipios de '+area.name+' →')+'</p>' : '')+'</article>';
 }).join('') + '</div>';
-const jobCards = (cards, showCaseLink = false, currentGuide = '') => cards.length ? '<div class="cards job-cards">' + cards.map(j => '<article>' + ((showCaseLink || !j.galeria) && j.path ? '<img class="job-img" loading="lazy" decoding="async" src="/' + esc(j.path) + '" alt="' + esc(j.alt) + '">' : '') + '<p class="eyebrow">' + esc(j.municipio) + ' · ' + (j.tipo === 'antenas' ? 'Antenas' : 'Porteros y videoporteros') + '</p>' + (j.estado ? '<p class="work-state">'+esc(j.estado)+'</p>' : '') + '<h3>' + esc(j.titulo) + '</h3><p>' + esc(j.descripcion) + '</p>'
+const jobPhoto = (path, alt, className='job-img') => photoLink({path,alt,className,esc,root});
+const jobCards = (cards, showCaseLink = false, currentGuide = '') => cards.length ? '<div class="cards job-cards">' + cards.map(j => '<article>' + ((showCaseLink || !j.galeria) && j.path ? jobPhoto(j.path,j.alt) : '') + '<p class="eyebrow">' + esc(j.municipio) + ' · ' + (j.tipo === 'antenas' ? 'Antenas' : 'Porteros y videoporteros') + '</p>' + (j.estado ? '<p class="work-state">'+esc(j.estado)+'</p>' : '') + '<h3>' + esc(j.titulo) + '</h3><p>' + esc(j.descripcion) + '</p>'
  + (!showCaseLink && j.galeria ? j.galeria.map(({foto,alt}) => {
-   const url = '/fotos-trabajos/'+j.tipo+'/'+esc(foto);
-   return '<figure><a href="'+url+'"><img class="job-img" loading="lazy" decoding="async" src="'+url+'" alt="'+esc(alt)+'"></a><figcaption>'+esc(alt)+'</figcaption></figure>';
+   return '<figure>'+jobPhoto('fotos-trabajos/'+j.tipo+'/'+foto,alt)+'<figcaption>'+esc(alt)+'</figcaption></figure>';
  }).join('') : '')
  + (j.foto === 'los-corrales-de-buelna-comelit-1210a.webp' && currentGuide !== 'videoportero-no-enciende-fuente-alimentacion' ? '<p>'+link('/guias/videoportero-no-enciende-fuente-alimentacion/','Qué revisar cuando el videoportero no enciende')+'</p>' : '')
  + (showCaseLink ? '<p>'+link('/trabajos/#'+jobAnchor(j),'Ver trabajo en '+j.municipio+' →')+'</p>' : '')
@@ -378,7 +386,10 @@ const equipmentPhoto = (name, eager = false) => {
  return '<img src="/assets/fotos-servicio/'+name+'.webp" width="'+ancho+'" height="'+alto+'" alt="'+esc(alt)+'"'
   +(eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"')+'>';
 };
-const photoFigure = name => '<figure>'+equipmentPhoto(name)+'<figcaption>'+esc(serviceImages[name].alt)+'</figcaption></figure>';
+const photoFigure = name => {
+ const {alt,ancho,alto} = serviceImages[name];
+ return '<figure>'+photoLink({path:'assets/fotos-servicio/'+name+'.webp',alt,esc,root,dimensions:[ancho,alto]})+'<figcaption>'+esc(alt)+'</figcaption></figure>';
+};
 const servicePhotos = names => '<div class="cards service-photos">' + names.map(photoFigure).join('') + '</div>';
 const visitPhotos = Object.keys(serviceImages).filter(name => serviceImages[name].servicio === 'visitas');
 const visitDispatch = visit => visit[2] ? 'El técnico se desplazó desde '+esc(visit[2])+' para atender este aviso urgente. ' : '';
@@ -486,7 +497,7 @@ const blogCoverage = band('Reparación de porteros en comunidades de vecinos por
 page('/blog/','Blog de videoporteros','Instalaciones comentadas, fotos de portales y lecturas sobre videoporteros para viviendas y comunidades.',
  hero('Blog','Blog de videoporteros para comunidades de vecinos','¿El telefonillo no suena en varios pisos? ¿Desde la calle os oyen, pero vosotros no oís a la visita? Consulta el caso que más se parece al de vuestro portal.')
  +band('¿Qué falla en el portero de vuestra comunidad?',consultaAverias(esc,link),'averias-comunidad')
- +band('Averías y trabajos en comunidades de vecinos','<div class="cards job-cards">'+articulosBlog.map(article => '<article><img class="job-img" loading="lazy" src="/'+esc(blogPhoto(article).path)+'" alt="'+esc(blogPhoto(article).alt)+'"><h3>'+link(blogPath(article),article.title)+'</h3><p>'+esc(article.description)+'</p></article>').join('')+'</div>')
+ +band('Averías y trabajos en comunidades de vecinos','<div class="cards job-cards">'+articulosBlog.map(article => '<article>'+jobPhoto(blogPhoto(article).path,blogPhoto(article).alt)+'<h3>'+link(blogPath(article),article.title)+'</h3><p>'+esc(article.description)+'</p></article>').join('')+'</div>')
  +band('Últimas publicaciones del sector',listaLecturas(lecturas.slice(0,8))
  +(lecturas.length > 8 ? '<details class="directory-group"><summary>Ver las '+(lecturas.length-8)+' publicaciones anteriores</summary>'+listaLecturas(lecturas.slice(8))+'</details>' : ''))
  +band('Guías para elegir un videoportero','<p>Si buscas equipo para una vivienda, empieza por el número de entradas y dónde quieres atender las llamadas. Para una comunidad, comprueba además cuántos terminales se van a sustituir y qué cableado se puede aprovechar.</p>'
@@ -494,7 +505,7 @@ page('/blog/','Blog de videoporteros','Instalaciones comentadas, fotos de portal
 for (const article of articulosBlog) {
  const photo = blogPhoto(article);
  page(blogPath(article),article.title,article.description,hero('Blog de videoporteros',article.title,article.description)
-  +'<article class="wrap guide-article"><figure><img loading="lazy" style="max-width:100%;height:auto;max-height:36rem" src="/'+esc(photo.path)+'" alt="'+esc(photo.alt)+'"></figure>'
+  +'<article class="wrap guide-article"><figure class="blog-photo">'+jobPhoto(photo.path,photo.alt,'blog-job-img')+'</figure>'
   +article.sections.map(([heading,copy])=>'<h2>'+esc(heading)+'</h2><p>'+esc(copy)+'</p>').join('')
   +'<p>'+link(article.town,'Ver el trabajo en '+article.place)+' · '+link('/blog/#provincias-blog','Consultar el servicio en mi municipio')+'</p></article>',
   {image:photo.path,trail:[['/blog/','Blog'],['',article.title]]});

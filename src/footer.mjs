@@ -2,25 +2,26 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
 
-const provinceOrder = ['bizkaia', 'gipuzkoa', 'alava', 'madrid', 'cantabria', 'navarra', 'burgos', 'asturias', 'segovia', 'zaragoza'];
+const provinceOrder = ['bizkaia', 'gipuzkoa', 'alava', 'madrid', 'cantabria', 'navarra', 'burgos', 'asturias', 'segovia', 'la-rioja', 'leon', 'palencia', 'valladolid', 'zaragoza'];
 const link = (url, label, className = '') => `<a href="${esc(url)}"${className ? ` class="${esc(className)}"` : ''}>${esc(label)}</a>`;
 
-function coverageMap(map) {
-  if (map.provinces.length !== provinceOrder.length || provinceOrder.some(slug => !map.provinces.some(province => province.slug === slug))) {
+function coverageMap(map, areas) {
+  if (map.provinces.length !== areas.length || new Set(map.provinces.map(province => province.slug)).size !== areas.length || areas.some(area => !map.provinces.some(province => province.slug === area.slug))) {
     throw new Error('El mapa del pie debe incluir todas las provincias de cobertura');
   }
   const provinces = map.provinces.map(province => {
-    const limited = province.slug === 'zaragoza';
+    const area = areas.find(item => item.slug === province.slug);
+    const limited = area.slug === 'zaragoza' || area.main.length < area.towns.length;
     return `<path class="coverage-province${limited ? ' coverage-province-limited' : ''}" d="${esc(province.path)}"/>`;
   }).join('');
   const labels = map.provinces.map(province => {
     const [x, y] = province.label || province.center;
-    const [dx, dy] = ({bizkaia:[0,17],gipuzkoa:[31,-26],alava:[0,12]})[province.slug] || [0,0];
+    const [dx, dy] = ({bizkaia:[0,17],gipuzkoa:[31,-26],alava:[0,12], 'la-rioja':[0,10]})[province.slug] || [0,0];
     const leader = province.slug === 'gipuzkoa' ? `<path class="coverage-map-leader" d="M${x} ${y}L${x + dx - 7} ${y + dy + 9}"/>` : '';
     return leader + `<text x="${x + dx}" y="${y + dy}" class="coverage-map-label coverage-label-${esc(province.slug)}">${esc(province.name)}</text>`;
   }).join('');
   return `<svg class="coverage-map" viewBox="${esc(map.viewBox)}" fill-rule="evenodd" role="img" aria-label="Cobertura de porteros, videoporteros y antenas en el norte y Madrid" aria-describedby="footer-map-description">
-    <desc id="footer-map-description">Visitas desde Bilbao para el norte y desde San Sebastián de los Reyes para Madrid. Elige tu provincia en los enlaces del pie.</desc>
+    <desc id="footer-map-description">Visitas desde Bilbao para el norte y desde San Sebastián de los Reyes para Madrid. Las provincias rayadas tienen fichas propias de municipios seleccionados. Zaragoza: capital. Elige tu provincia en los enlaces del pie.</desc>
     <defs><pattern id="footer-map-limited" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="7" fill="#28385f"/><path d="M0 0V7" stroke="#849bff" stroke-width="3"/></pattern></defs>
     <g class="coverage-context">${map.context.map(province => `<path d="${esc(province.path)}"/>`).join('')}</g>
     <g>${provinces}</g>
@@ -39,6 +40,7 @@ function coverageMap(map) {
 }
 
 export function renderFooter({logo, phone, tel, areas, map, dispatch = 'Bilbao'}) {
+  if (areas.length !== provinceOrder.length || new Set(areas.map(area => area.slug)).size !== provinceOrder.length || areas.some(area => !provinceOrder.includes(area.slug))) throw new Error('La lista del pie debe incluir todas las provincias de cobertura');
   const zoneLinks = provinceOrder.map(slug => {
     const area = areas.find(area => area.slug === slug);
     if (!area) throw new Error('Falta provincia del pie: ' + slug);
@@ -70,16 +72,16 @@ export function renderFooter({logo, phone, tel, areas, map, dispatch = 'Bilbao'}
       </div>
       <section class="footer-coverage" aria-labelledby="footer-coverage-heading">
         <p class="footer-eyebrow">Porteros y videoporteros</p><h2 id="footer-coverage-heading">Elige tu zona de servicio</h2>
-        <figure class="footer-map-figure">${coverageMap(map)}
-          <figcaption class="map-legend"><span><i class="legend-province" aria-hidden="true"></i>Cobertura concertada</span><span><i class="legend-limited" aria-hidden="true"></i>Municipios indicados</span></figcaption>
+        <figure class="footer-map-figure">${coverageMap(map, areas)}
+          <figcaption class="map-legend"><span><i class="legend-province" aria-hidden="true"></i>Fichas de todos los municipios</span><span><i class="legend-limited" aria-hidden="true"></i>Fichas de municipios seleccionados</span></figcaption>
         </figure>
         <nav aria-label="Provincias de cobertura"><ul class="footer-zones">${zoneLinks}</ul></nav>
-        <p class="footer-scope">En Zaragoza: capital.</p>
+        <p class="footer-scope">Todas las visitas son concertadas. Consulta la ficha de tu municipio.</p>
         ${link('/zonas/', 'Buscar mi municipio y consultar kilómetros →', 'footer-directory-link')}
       </section>
       <div class="footer-resources">
         <nav class="footer-services" aria-label="Servicios y ayuda del pie"><h2>Servicios y ayuda</h2>${services.map(([url,label]) => link(url,label)).join('')}</nav>
-        <div class="footer-antennas"><h3>También, antenas y televisión</h3><p>Servicio de antenista en País Vasco, Cantabria y Madrid, además de los municipios publicados de Navarra, Asturias y Segovia.</p>${link('/servicios/antenas/', 'Ver cobertura de antenas →')}</div>
+        <div class="footer-antennas"><h3>También, antenas y televisión</h3><p>Consulta los municipios en los que también atendemos instalaciones y averías de antenas de televisión.</p>${link('/servicios/antenas/', 'Ver cobertura de antenas →')}</div>
       </div>
     </div>
     <div class="wrap footer-bottom"><span>Videoportero Conecta · Norte desde Bilbao · Madrid desde San Sebastián de los Reyes</span><nav aria-label="Información legal">${link('/aviso-legal/','Aviso legal')}${link('/privacidad/','Privacidad')}</nav></div>

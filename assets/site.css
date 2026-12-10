@@ -575,3 +575,11 @@ body:has(#contact-sheet[open]) { overflow: hidden }
 @media (max-width:650px) {
   .sheet-trigger { display: block; position: fixed; right: .8rem; bottom: calc(.8rem + env(safe-area-inset-bottom)); z-index: 4; border: 0; border-radius: 2rem; padding: .85rem 1.25rem; background: var(--accent); color: white; font: inherit; font-weight: 750; cursor: pointer }
 }
+
+/* Cabeceras de cobertura: títulos y contacto sin desplazar la información local. */
+@media (min-width: 651px) {
+  .hero-local .hero-inner { padding-block: clamp(1.5rem, 2.7vw, 2.35rem) }
+  .hero-local h1 { font-size: clamp(2.05rem, 3.25vw, 3.1rem); line-height: 1.12; max-width: 35ch; margin-block: .23em .38em }
+  .hero-local .lede { max-width: 76ch; font-size: clamp(1rem, 1.4vw, 1.08rem); line-height: 1.5; margin-block: .55rem .85rem }
+  .hero-local .contact { margin-top: .9rem }
+}

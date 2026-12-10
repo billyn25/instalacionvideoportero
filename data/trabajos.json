@@ -371,5 +371,14 @@
     "alt": "Fuente de alimentación Comelit Art. 1210A en el cuadro de un videoportero de Los Corrales de Buelna, Cantabria",
     "tipo": "porteros",
     "estado": "Sustitución realizada"
+  },
+  {
+    "municipio": "Val de San Vicente",
+    "titulo": "Instalación de videoportero Fermax DUOX con monitor WiFi",
+    "descripcion": "Instalación realizada en Val de San Vicente (Cantabria) de un sistema de videoportero Fermax DUOX con monitor WiFi. La fotografía muestra la placa exterior con cámara, teclado y lector de proximidad. Los rótulos identificativos se han ocultado por privacidad.",
+    "foto": "val-de-san-vicente-fermax-duox-wifi.webp",
+    "alt": "Placa exterior de videoportero Fermax DUOX en Val de San Vicente, con rótulos identificativos ocultos",
+    "tipo": "porteros",
+    "estado": "Instalación realizada"
   }
 ]

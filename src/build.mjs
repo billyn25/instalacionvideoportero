@@ -59,7 +59,9 @@ for (const route of extendedRoutes) {
  antenas[code] = 'Atendemos avisos de antena en '+destination+'. Al pedir visita, indica si los cortes afectan al mismo canal en varias viviendas o a una sola toma, para preparar la revisión de la instalación.';
  guiasAntenasPorMunicipio[code] = ['tdt-pixelada-pierde-canales','averia-television-comunidad'];
 }
-const travelRoutes = ['norte','otros','revision-bizkaia-alava','revision-gipuzkoa-navarra','revision-asturias-burgos-segovia','bizkaia-cantabria'].flatMap(group => read('data/rutas-bilbao-'+group+'.json')).concat(read('data/rutas-ampliacion.json'),read('data/rutas-cantabria.json'),extendedRoutes);
+const finalCantabriaRoutes = read('data/rutas-cantabria-final.json');
+const finalCantabriaCodes = new Set(finalCantabriaRoutes.map(route => route.code));
+const travelRoutes = ['norte','otros','revision-bizkaia-alava','revision-gipuzkoa-navarra','revision-asturias-burgos-segovia','bizkaia-cantabria'].flatMap(group => read('data/rutas-bilbao-'+group+'.json')).concat(read('data/rutas-ampliacion.json'),read('data/rutas-cantabria.json'),finalCantabriaRoutes,extendedRoutes);
 const routesByTown = new Map(travelRoutes.map(route => [route.code,route]));
 if (routesByTown.size !== travelRoutes.length) throw new Error('Hay rutas de desplazamiento duplicadas');
 for (const route of travelRoutes) {
@@ -150,8 +152,9 @@ for (const [code, ids] of Object.entries(read('data/enlaces-municipales-anterior
 for (const area of areaList) {
  area.towns = towns.filter(t => t.area === area);
  area.main = area.towns.filter(t => t.entry).sort((a,b) => b.population-a.population);
- const oldCenters = area.main.filter(t => !extendedCodes.has(t.code));
- for (const town of area.main.filter(t => extendedCodes.has(t.code) && oldCenters.length)) {
+ const newIndependentPage = t => extendedCodes.has(t.code) || finalCantabriaCodes.has(t.code);
+ const oldCenters = area.main.filter(t => !newIndependentPage(t));
+ for (const town of area.main.filter(t => newIndependentPage(t) && oldCenters.length)) {
   const oldCenter = oldCenters.reduce((a,b) => distance(town,a) < distance(town,b) ? a : b);
   (previousNearby[oldCenter.code] ||= []).push(town.code);
  }
@@ -366,7 +369,9 @@ const jobCards = (cards, showCaseLink = false, currentGuide = '') => cards.lengt
 const featuredPlaces = [...new Set(jobs.map(job => job.municipio))].slice(0,8);
 const corralesJob = jobs.find(job => job.foto === 'los-corrales-de-buelna-comelit-1210a.webp');
 if (!corralesJob) throw new Error('Falta la fotografía de la reparación Comelit en Los Corrales de Buelna');
-const featuredJobs = [corralesJob,...featuredPlaces.map(place => jobs.find(job => job.municipio === place)).filter(job => job !== corralesJob)];
+const valJob = jobs.find(job => job.foto === 'val-de-san-vicente-fermax-duox-wifi.webp');
+if (!valJob) throw new Error('Falta la fotografía Fermax de Val de San Vicente');
+const featuredJobs = [corralesJob,valJob,...featuredPlaces.map(place => jobs.find(job => job.municipio === place)).filter(job => job !== corralesJob && job !== valJob)];
 const serviceImages = read('data/fotos-servicio.json');
 const equipmentPhoto = (name, eager = false) => {
  const {alt,ancho,alto} = serviceImages[name];
@@ -600,6 +605,11 @@ if (!corrales?.entry) throw new Error('Falta la ficha de Los Corrales de Buelna'
 const corralesNearby = towns.filter(t => t.entry && t.area === corrales.area && t !== corrales && distance(corrales,t) <= (20/111)**2)
  .sort((a,b) => distance(corrales,a)-distance(corrales,b));
 const corralesNeighbourLinks = corralesNearby.length ? '<p><strong>Servicio en poblaciones próximas:</strong></p>'+list(corralesNearby.slice(0,8).map(t => '<li>'+link(t.path+'#trabajo-cercano-comelit','Reparación de videoporteros en '+t.name)+'</li>')) : '';
+const valSanVicente = townsByCode.get('39095');
+if (!valSanVicente?.entry) throw new Error('Falta ficha de Val de San Vicente');
+const valNearby = towns.filter(t => t.entry && t.area === valSanVicente.area && t !== valSanVicente && distance(valSanVicente,t) <= (20/111)**2)
+ .sort((a,b) => distance(valSanVicente,a)-distance(valSanVicente,b));
+const valNeighbourLinks = '<p><strong>Servicio en poblaciones próximas:</strong></p>'+list(valNearby.map(t => '<li>'+link(t.path+'#trabajo-cercano-fermax','Videoporteros en '+t.name)+'</li>'));
 const artziniega = townsByCode.get('01004');
 const antennaNeighbours = towns.filter(t => t.entry && t !== artziniega && distance(artziniega,t) <= (15/111)**2)
  .sort((a,b) => distance(artziniega,a)-distance(artziniega,b));
@@ -684,7 +694,7 @@ for (const area of areaList) {
   +band(serviceHeading,illustratedText('<p class="readable">'+esc(serviceText)+'</p>'
    +'<p class="readable">Si el equipo se puede reparar, te damos un presupuesto de reparación. Si hace falta sustituirlo, te presupuestamos la instalación y te indicamos qué piezas o cableado se pueden aprovechar.</p>'
    +'<p>'+link('/servicios/reparacion/','Ver cómo revisamos una avería')+' · '+link('#municipios','Consultar mi municipio')+'</p>',photo),'servicio-provincial')
-  +(areaJobs.length ? band('Trabajos documentados en '+area.name,jobCards(areaJobs.slice(0,4),true)+'<p>'+link('/trabajos/','Ver todos los trabajos documentados →')+'</p>','trabajos') : '')
+  +(areaJobs.length ? band('Trabajos documentados en '+area.name,jobCards(areaJobs.slice(0,area.slug==='cantabria'?5:4),true)+'<p>'+link('/trabajos/','Ver todos los trabajos documentados →')+'</p>','trabajos') : '')
   +'<section class="wrap">'+communityLink(area.name)+'</section>'
   +relatedGuides(serviceHeading,areaJobs,provincialGuideIds[area.slug])
   +(provinceAntennas.length ? '<section class="wrap section province-antennas" id="antenas"><h2>Antenas y televisión en '+esc(area.name)+'</h2><p class="readable">Revisión de señal TDT, antenas colectivas y parabólicas. Elige tu municipio para preparar el aviso y consultar las localidades cercanas.</p>'+list(ordered(provinceAntennas).map(town=>'<li>'+link(town.path+'#antenas','Antenista en '+town.name)+'</li>'))+'<p>'+link('/servicios/antenas/','Cómo revisamos las antenas y la señal →')+' · '+link(requestPath(area.name,false,'antena'),'Preparar consulta de antenas')+'</p></section>' : '')
@@ -712,17 +722,19 @@ for (const area of areaList) {
   const description = town === artziniega ? 'Antenista en Artziniega. Cambio de torreta y antenas tras el viento, reparación de TDT e instalación de porteros y videoporteros. Consulta el trabajo realizado.' : seo.description || 'Instalación y reparación de porteros y videoporteros en '+town.name+'. '+visitSummary;
   const nearbyPages = area.main.filter(other => other !== town)
    .sort((a,b) => distance(town,a)-distance(town,b)).slice(0,5);
-  const nearbyJobPlaces = ['28','48'].includes(town.code.slice(0,2))
-   ? area.main.filter(other => other !== town && jobsAt(other.name).length)
+  const nearbyJobPlaces = ['28','48','39'].includes(town.code.slice(0,2))
+   ? area.main.filter(other => other !== town && jobsAt(other.name).length && (area.slug !== 'cantabria' || (distance(town,other) <= (25/111)**2 && !(other===corrales && corralesNearby.includes(town)) && !(other===valSanVicente && valNearby.includes(town)))))
      .sort((a,b) => distance(town,a)-distance(town,b)).slice(0,2)
    : [];
   page(town.path,title,description,
    hero(area.name,title,focus?.intro || advice,town.name,'un portero o videoportero','hero-local')
    +'<nav class="wrap province-nav" aria-label="Servicios en '+esc(town.name)+'">'+link('#instalacion-reparacion','Instalación y reparación')+(localJobs.length ? link('#trabajos','Trabajos en '+town.name) : '')+(antenas[town.code] ? link('#antenas','Antenista en '+town.name) : '')+link(requestPath(town.name),'Pedir presupuesto')+'</nav>'
-   +(localJobs.length ? band('Trabajos documentados en '+town.name,jobCards(localJobs.filter(j=>j.tipo==='porteros'))+jobCards(localJobs.filter(j=>j.tipo==='antenas'))+(town===corrales ? corralesNeighbourLinks : ''),'trabajos') : '')
+   +(localJobs.length ? band('Trabajos documentados en '+town.name,jobCards(localJobs.filter(j=>j.tipo==='porteros'))+jobCards(localJobs.filter(j=>j.tipo==='antenas'))+(town===corrales ? corralesNeighbourLinks : '')+(town===valSanVicente ? valNeighbourLinks : ''),'trabajos') : '')
    +(corralesNearby.includes(town) ? band('Reparación de videoportero cerca de '+town.name,
      '<p class="readable">Intervención fotografiada en Los Corrales de Buelna, municipio cercano a '+esc(town.name)+'.</p>'
      +jobCards([corralesJob],true)+'<p>'+link(corrales.path+'#trabajos','Ver la sustitución de la fuente Comelit en Los Corrales de Buelna')+' · '+link(requestPath(town.name,false,'reparacion'),'Consultar una avería en '+town.name)+'</p>','trabajo-cercano-comelit') : '')
+   +(valNearby.includes(town) ? band('Instalación de videoportero Fermax próxima a '+town.name,
+      '<p class="readable">Trabajo realizado en Val de San Vicente. El sistema instalado incorpora Fermax DUOX y monitor WiFi.</p>'+jobCards([valJob],true)+'<p>'+link(valSanVicente.path+'#trabajos','Ver instalación Fermax de Val de San Vicente')+' · '+link(requestPath(town.name,false,'instalacion'),'Consultar instalación en '+town.name)+'</p>','trabajo-cercano-fermax') : '')
    +(town === artziniega ? band('Servicio de antenista cerca de Artziniega',
      '<p>Si buscas un antenista en los alrededores, selecciona tu municipio para consultar el desplazamiento y pedir una revisión.</p>'+list(antennaNeighbours.map(t => '<li>'+link(t.path+'#antena-cercana',t.name)+'</li>')))
      : antennaArea ? band('¿Ha dejado de verse la TDT después del viento en '+town.name+'?',
@@ -739,7 +751,7 @@ for (const area of areaList) {
      +'<article id="reparacion-portero"><h3>Reparación de portero automático</h3><p>Si el telefonillo no suena, se oye en un solo sentido o la puerta no abre, comprueba si otro vecino tiene el mismo problema. Ese detalle ayuda a localizar la avería en la vivienda o en el equipo común.</p><p>'+link(requestPath(town.name,false,'reparacion'),'Consultar avería del portero')+'</p></article>'
      +'<article id="reparacion-videoportero"><h3>Reparación de videoportero</h3><p>Si el monitor suena pero la pantalla queda negra, indica si sigues oyendo a la visita. En portales con dos entradas, dinos desde qué placa falla la imagen.</p><p>'+link('/guias/videoportero-sin-imagen-oscura/','Qué comprobar si falla la imagen')+' · '+link(requestPath(town.name,false,'reparacion'),'Pedir revisión del videoportero')+'</p></article></div>'
      +(localJobs.some(job => job.tipo === 'porteros') ? '<p>'+link('#trabajos','Ver trabajos de porteros en '+town.name)+'</p>'
-       : referenceJob && referenceJob !== (corralesNearby.includes(town) ? corralesJob : null) && !nearbyJobPlaces.length ? '<p>Ejemplo en '+esc(reference.name)+' ('+esc(area.name)+'): '+link('/trabajos/#'+jobAnchor(referenceJob),referenceJob.titulo)+'</p>' : ''),'instalacion-reparacion')
+       : referenceJob && referenceJob !== (corralesNearby.includes(town) ? corralesJob : null) && referenceJob !== (valNearby.includes(town) ? valJob : null) && !nearbyJobPlaces.length ? '<p>Ejemplo en '+esc(reference.name)+' ('+esc(area.name)+'): '+link('/trabajos/#'+jobAnchor(referenceJob),referenceJob.titulo)+'</p>' : ''),'instalacion-reparacion')
    +(area.slug === 'madrid' ? band('Apertura del portal con llavero en '+town.name,
      '<p class="readable">¿Queréis abrir el portal con una llave de proximidad y seguir atendiendo las visitas desde casa? Enviad una foto del videoportero y de la puerta. Así podemos valorar si la comunidad puede añadir un lector a la instalación actual.</p>'
      +'<p class="readable">Para preparar el presupuesto, indicad cuántas puertas queréis controlar, quién necesita acceso a cada una y cuántos llaveros hacen falta. Conviene acordar también quién podrá dar de baja un llavero perdido.</p>'

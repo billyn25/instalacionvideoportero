@@ -3,6 +3,7 @@
 import { fichasMadrid } from './ampliacion-madrid.mjs';
 import { fichasCantabria } from './ampliacion-cantabria.mjs';
 import { fichasCantabriaBuelna } from './ampliacion-cantabria-buelna.mjs';
+import { fichasCantabriaFinal } from './ampliacion-cantabria-final.mjs';
 const records = [
  ['48084','Sestao','reparacion','Recuperar la llamada sin renovar todo el portal',
   'En Sestao reparamos porteros automáticos y videoporteros de viviendas y comunidades. Antes de cambiar la placa, comprobamos si la falta de llamada afecta a un piso, a varios pulsadores o a todo el edificio.',
@@ -143,3 +144,4 @@ registerExpansion(records);
 registerExpansion(fichasMadrid);
 registerExpansion(fichasCantabria);
 registerExpansion(fichasCantabriaBuelna);
+registerExpansion(fichasCantabriaFinal);

@@ -583,3 +583,8 @@ body:has(#contact-sheet[open]) { overflow: hidden }
   .hero-local .lede { max-width: 76ch; font-size: clamp(1rem, 1.4vw, 1.08rem); line-height: 1.5; margin-block: .55rem .85rem }
   .hero-local .contact { margin-top: .9rem }
 }
+
+/* Directorio editorial: las categorías son enlaces visibles, no un filtro oculto. */
+.guide-directory-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.5rem;margin-block:1.25rem .4rem}
+.guide-directory-nav a{min-height:44px;display:flex;align-items:center;padding:.5rem .76rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+.guide-directory-nav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}

@@ -1,3 +1,4 @@
+import { retiredBlogRedirects } from '../src/guias-directorio.mjs';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -168,6 +169,10 @@ function validateRedirects(pages) {
   if (!existsSync(path)) { fail('_redirects', 'falta la normalización de index.html.'); return 0; }
   const redirects = new Map();
   const expected = new Map([...pages.values()].filter(page => page.path.endsWith(`${sep}index.html`)).map(page => [page.route + 'index.html', page.route]));
+  for(const [from,to] of retiredBlogRedirects) {
+    if(pages.has(from) || expected.has(from))fail('_redirects', `el origen retirado todavía tiene página: ${from}`);
+    expected.set(from,to);
+  }
   for (const [index, raw] of readFileSync(path, 'utf8').split(/\r?\n/).entries()) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) continue;
@@ -177,7 +182,7 @@ function validateRedirects(pages) {
     if (redirects.has(from)) fail('_redirects', `origen repetido: ${from}`);
     redirects.set(from, to);
     if (from === to) fail('_redirects', `redirección a sí misma: ${from}`);
-    if (expected.get(from) !== to || status !== '301!') fail('_redirects', `se esperaba una regla exacta de index.html con 301!: ${line}`);
+    if (expected.get(from) !== to || status !== '301!') fail('_redirects', `se esperaba una redirección exacta con 301!: ${line}`);
     if (!pages.has(to)) fail('_redirects', `destino sin página: ${to}`);
   }
   for (const [from, to] of expected) if (redirects.get(from) !== to) fail('_redirects', `falta la regla ${from} ${to} 301!`);

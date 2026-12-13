@@ -1,5 +1,7 @@
 import { consultaAverias } from './averias-comunidad.mjs';
-import { articulosBlog } from './blog.mjs';
+import { articulosBlog as casosGuiados } from './blog.mjs';
+import { guideFamilies, caseGuidePath, retiredBlogRedirects } from './guias-directorio.mjs';
+import { guiasPracticas } from './guias-practicas.mjs';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { antenas, antenasCercanos, casos, fichas, servicioProvincial, servicios, visitasUrgentes, visitasValoracion } from './contenido.mjs';
 import { guias as guiasBase } from './guias.mjs';
@@ -37,7 +39,7 @@ servicioProvincial["valladolid"]=["Instalación y reparación de porteros en Val
 const root = new URL('../', import.meta.url);
 const file = path => new URL(path, root);
 const read = path => JSON.parse(readFileSync(file(path), 'utf8'));
-const guias = [...guiasBase, ...guiasAverias, ...guiasAntenas];
+const guias = [...guiasBase, ...guiasAverias, ...guiasAntenas, ...guiasPracticas];
 if (new Set(guias.map(guide=>guide.id)).size !== guias.length) throw new Error('Hay guías duplicadas');
 for (const code of Object.keys(antenas)) {
  if (!guiasAntenasPorMunicipio[code]?.length || guiasAntenasPorMunicipio[code].some(id=>!guiasAntenas.some(guide=>guide.id===id))) throw new Error('Falta una guía de antenas para '+code);
@@ -324,7 +326,7 @@ function page(path, title, description, body, {place='',trail=[],index=true,serv
   })),
  });
  const crumb = trail.length ? '<nav class="wrap crumb" aria-label="Ruta">' + link('/','Inicio') + trail.map(([url,label]) => ' <span aria-hidden="true">›</span> ' + (url ? link(url,label) : '<span aria-current="page">'+esc(label)+'</span>')).join('') + '</nav>' : '';
- const navItems = [['/servicios/','Servicios'],['/servicios/comunidades/','Comunidades'],['/zonas/','Zonas'],['/trabajos/','Trabajos'],['/guias/','Guías'],['/blog/','Blog'],['/contacto/','Contacto']];
+ const navItems = [['/servicios/','Servicios'],['/servicios/comunidades/','Comunidades'],['/zonas/','Zonas'],['/trabajos/','Trabajos'],['/guias/','Guías'],['/contacto/','Contacto']];
  const activeNav = path.startsWith('/servicios/comunidades/') ? '/servicios/comunidades/'
   : areaList.some(area=>path.startsWith('/'+area.slug+'/')) ? '/zonas/'
   : navItems.find(([url])=>path.startsWith(url))?.[0];
@@ -471,53 +473,50 @@ const guideCards = selection => '<div class="guide-cards">' + selection.map(guid
  '<article><h3>'+link('/guias/'+guide.id+'/',guide.title)+'</h3><p>'+esc(guide.description)+'</p></article>'
 ).join('')+'</div>';
 function relatedGuides(topic, localJobs = [], preferredIds = [], service = '') {
+ const municipalityGuides = [...guiasBase,...guiasAverias,...guiasAntenas];
  const jobTopics = localJobs.map(job => job.titulo).join(' ');
  const specificFaults = service === 'reparacion' ? guiasAverias.filter(guide => guide.match.test(topic)) : [];
  const selected = preferredIds.length ? [...new Set([...specificFaults,...preferredIds.map(id => guias.find(guide => guide.id === id))])].slice(0,2) : [...new Set([
-  ...guias.filter(guide => localJobs.some(job => guide.photos.includes(job.foto))),
-  ...guias.filter(guide => guide.match.test(jobTopics)),
-  ...guias.filter(guide => guide.match.test(topic)),
-  ...guias.slice(0,2),
+  ...municipalityGuides.filter(guide => localJobs.some(job => guide.photos.includes(job.foto))),
+  ...municipalityGuides.filter(guide => guide.match.test(jobTopics)),
+  ...municipalityGuides.filter(guide => guide.match.test(topic)),
+  ...municipalityGuides.slice(0,2),
  ])].slice(0,2);
  return band('Guías para resolver dudas antes de la visita',guideCards(selected)
   +'<p>'+link('/guias/','Ver todas las guías →')+'</p>','guias');
 }
 
-const blogPath = article => '/blog/'+article.slug+'/';
-const blogPhoto = article => jobs.find(job => job.foto === article.photo);
-const lecturas = Object.entries(read('data/blog-lecturas.json')).flatMap(([source,items]) => items.map(item => ({...item,source})))
- .sort((a,b) => b.date.localeCompare(a.date));
-const listaLecturas = items => list(items.map(item => '<li>'+link(item.url,item.title)+' · '+esc(item.source)+' · <time datetime="'+esc(item.date)+'">'+esc(item.date.split('-').reverse().join('/'))+'</time>'+(item.note ? '<p>'+esc(item.note)+'</p>' : '')+'</li>'));
-const blogCoverage = band('Reparación de porteros en comunidades de vecinos por provincia',
- '<p class="readable">Si falla el telefonillo o el videoportero de vuestra comunidad, elegid el municipio del portal para consultar la visita y pedir una reparación.</p>'+
- '<nav class="cards" aria-label="Provincias y municipios atendidos">'+areaList.map(area => {
-  const examples = area.main.slice(0,4);
-  return '<article><h3>'+link('/'+area.slug+'/',area.name)+'</h3>'+list(examples.map(town=>'<li>'+link(town.path+'#instalacion-reparacion',town.name)+'</li>'))+'</article>';
- }).join('')+'</nav><p>'+link('/zonas/','Buscar otro municipio')+'</p>','provincias-blog');
-page('/blog/','Blog de videoporteros','Instalaciones comentadas, fotos de portales y lecturas sobre videoporteros para viviendas y comunidades.',
- hero('Blog','Blog de videoporteros para comunidades de vecinos','¿El telefonillo no suena en varios pisos? ¿Desde la calle os oyen, pero vosotros no oís a la visita? Consulta el caso que más se parece al de vuestro portal.')
- +band('¿Qué falla en el portero de vuestra comunidad?',consultaAverias(esc,link),'averias-comunidad')
- +band('Averías y trabajos en comunidades de vecinos','<div class="cards job-cards">'+articulosBlog.map(article => '<article>'+jobPhoto(blogPhoto(article).path,blogPhoto(article).alt)+'<h3>'+link(blogPath(article),article.title)+'</h3><p>'+esc(article.description)+'</p></article>').join('')+'</div>')
- +band('Últimas publicaciones del sector',listaLecturas(lecturas.slice(0,8))
- +(lecturas.length > 8 ? '<details class="directory-group"><summary>Ver las '+(lecturas.length-8)+' publicaciones anteriores</summary>'+listaLecturas(lecturas.slice(8))+'</details>' : ''))
- +band('Guías para elegir un videoportero','<p>Si buscas equipo para una vivienda, empieza por el número de entradas y dónde quieres atender las llamadas. Para una comunidad, comprueba además cuántos terminales se van a sustituir y qué cableado se puede aprovechar.</p>'
- +'<p>'+link('https://www.1control.eu/blog/es/videoportero-guia-eleccion','Cómo elegir un videoportero, por 1Control')+' · '+link('https://videoporteros.info/','Guías de Videoporteros.info')+'</p>')+blogCoverage);
-for (const article of articulosBlog) {
- const photo = blogPhoto(article);
- page(blogPath(article),article.title,article.description,hero('Blog de videoporteros',article.title,article.description)
+const guideById=new Map(guias.map(guide=>[guide.id,guide]));
+const assignedGuideIds=guideFamilies.flatMap(family=>family.ids);
+if(assignedGuideIds.length!==guideById.size || new Set(assignedGuideIds).size!==guideById.size || assignedGuideIds.some(id=>!guideById.has(id))) {
+ throw new Error('Cada guía debe aparecer una vez en el directorio');
+}
+const casePhoto = article => {
+ const photo=jobs.find(job=>job.foto===article.photo);
+ if(!photo)throw new Error('Falta el trabajo del caso '+article.slug);
+ return photo;
+};
+const caseCards = '<div class="cards job-cards">'+casosGuiados.map(article => {
+ const photo=casePhoto(article);
+ return '<article>'+jobPhoto(photo.path,photo.alt)+'<h3>'+link(caseGuidePath(article),article.title)+'</h3><p>'+esc(article.description)+'</p></article>';
+}).join('')+'</div>';
+page('/guias/','Guías de porteros, videoporteros y antenas',
+ 'Guías para averías, instalación, comunidades, llaveros, Wi-Fi y antenas. Comprueba qué falla o qué equipo conviene antes de pedir una visita.',
+ hero('Guías','Guías de porteros, videoporteros y antenas','Encuentra qué comprobar si falla el equipo, qué pedir al instalarlo y cómo preparar una consulta para tu vivienda o comunidad.')
+ +'<nav class="wrap guide-directory-nav" aria-label="Elige un tema">'+guideFamilies.map(family=>link('#'+family.id,family.label)).join('')+link('#casos-reales','Casos reales')+'</nav>'
+ +guideFamilies.map(family=>band(family.name,'<p class="readable">'+esc(family.intro)+'</p>'+guideCards(family.ids.map(id=>guideById.get(id))),family.id)).join('')
+ +band('Pruebas rápidas para vecinos',consultaAverias(esc,link),'averias-comunidad')
+ +band('Casos reales explicados','<p class="readable">Trabajos y revisiones que ayudan a entender cómo se localizó el fallo o se valoró la instalación. Cada caso enlaza al trabajo documentado.</p>'+caseCards,'casos-reales')
+ +band('Encontrar servicio y trabajos en tu zona','<p class="readable">Elige el municipio del portal para ver el servicio local y sus trabajos publicados.</p><p>'+link('/zonas/','Buscar mi municipio →')+'</p>','provincias-blog'),
+ {trail:[['','Guías']]});
+for (const article of casosGuiados) {
+ const photo=casePhoto(article);
+ page(caseGuidePath(article),article.title,article.description,hero('Caso real explicado',article.title,article.description)
   +'<article class="wrap guide-article"><figure class="blog-photo">'+jobPhoto(photo.path,photo.alt,'blog-job-img')+'</figure>'
   +article.sections.map(([heading,copy])=>'<h2>'+esc(heading)+'</h2><p>'+esc(copy)+'</p>').join('')
-  +'<p>'+link(article.town,'Ver el trabajo en '+article.place)+' · '+link('/blog/#provincias-blog','Consultar el servicio en mi municipio')+'</p></article>',
-  {image:photo.path,trail:[['/blog/','Blog'],['',article.title]]});
+  +'<p>'+link(article.town,'Ver el trabajo en '+article.place)+' · '+link('/guias/#casos-reales','Ver más casos')+' · '+link('/zonas/','Consultar el servicio en mi municipio')+'</p></article>',
+  {image:photo.path,trail:[['/guias/','Guías'],['',article.title]]});
 }
-page('/guias/','Guías de porteros, videoporteros y antenas',
- 'Ayuda para averías de porteros, imagen y apertura, renovación del portal y fallos de TDT, parabólica o antena comunitaria.',
- hero('Guías','Ayuda para porteros, videoporteros y televisión','Comprobaciones para vecinos y criterios para preparar la visita o comparar un presupuesto de comunidad.')
- +'<nav class="wrap coverage-nav" aria-label="Tipos de guía">'+link('#porteros','Porteros y accesos')+link('#television','TDT y parabólicas')+'</nav>'
- +band('Porteros, videoporteros y control de acceso',guideCards(guias.filter(guide=>guide.service!=='antenas')),'porteros')
- +band('Televisión, antena colectiva y parabólicas',guideCards(guiasAntenas),'television')
- +band('Busca el servicio y los trabajos de tu zona','<p class="readable">Las fichas de municipios recogen el servicio, los casos publicados y las guías relacionadas con cada intervención.</p><p>'+link('/zonas/','Buscar mi municipio →')+'</p>'),
- {trail:[['','Guías']]});
 for (const guide of guias) {
  const examples = guide.photos.map(photo => jobs.find(job => job.foto === photo));
  if (examples.some(job => !job)) throw new Error('Falta una foto de trabajo para la guía '+guide.id);
@@ -846,5 +845,5 @@ page('/privacidad/','Privacidad','Información sobre los datos de contacto.','<s
 const sitemap = origin && !preview ? '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...published].map(p=>'<url><loc>'+esc(origin+p)+'</loc></url>').join('\n')+'\n</urlset>\n' : '';
 if (sitemap) writeFileSync(file('dist/sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n'+sitemap);
 writeFileSync(file('dist/robots.txt'),'User-agent: *\nAllow: /\n'+(sitemap ? 'Sitemap: '+origin+'/sitemap.xml\n' : ''));
-writeFileSync(file('dist/_redirects'),[...rendered].map(path=>path+'index.html '+path+' 301!').join('\n')+'\n');
+writeFileSync(file('dist/_redirects'),[...retiredBlogRedirects.map(([from,to])=>from+' '+to+' 301!'),...[...rendered].map(path=>path+'index.html '+path+' 301!')].join('\n')+'\n');
 console.log(published.size+' páginas indexables · '+towns.length+' municipios · '+jobs.length+' trabajos documentados');

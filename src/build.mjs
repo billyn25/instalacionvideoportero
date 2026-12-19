@@ -279,6 +279,9 @@ const antennaNearby = new Map(Object.entries(antenasCercanos).flatMap(([code,nea
  nearby.map(id => [id, townsByCode.get(code).path+'#antena-municipio-'+id])));
 const antennaAreas = areaList.filter(area => antennaHubs.some(town => town.area === area));
 const antennaCoverage = new Intl.ListFormat('es').format(antennaAreas.map(area => area.name));
+const antennaProvinceLinks = '<nav class="wrap coverage-nav" aria-label="Antenas por provincia">'
+ +antennaAreas.map(area=>link('/'+area.slug+'/#antenas',area.name)).join('')+'</nav>';
+
 const antennaLinks = '<div class="antenna-areas">'+antennaAreas.map(area => {
  const hubs = antennaHubs.filter(town => town.area === area).sort((a,b) => b.population-a.population);
  const nearby = ordered(area.towns.filter(town => antennaNearby.has(town.code)));
@@ -546,6 +549,7 @@ const homeHero = `<section class="wrap home-hero" aria-labelledby="titulo-portad
     <p class="home-coverage"><strong>Salimos desde Bilbao y, en Madrid, desde San Sebastián de los Reyes.</strong> Visitas concertadas con el coste del desplazamiento acordado previamente. <a href="/zonas/#visitas-desplazamiento">Ver cobertura y condiciones →</a></p>
     ${contact()}
     <div class="home-shortcuts">
+      <a class="hero-link" href="#elige-servicio">Elegir servicio <span aria-hidden="true">↓</span></a>
       <a class="hero-link" href="/#trabajos-destacados">Trabajos reales <span aria-hidden="true">↓</span></a>
       <a class="hero-link" href="/#municipios-portada">Buscar municipio <span aria-hidden="true">↓</span></a>
     </div>
@@ -560,11 +564,14 @@ const homeHero = `<section class="wrap home-hero" aria-labelledby="titulo-portad
 </section>`;
 page('/','Instalación y reparación de porteros y videoporteros','Porteros automáticos, videoporteros Wi‑Fi y lectores de llavero en '+coverage+'. Tel. '+phone+'.',
  homeHero
- +'<section class="wrap community-intro">'+communityLink('')+'</section>'
+ + band('¿Qué necesitas?', '<div class="cards home-intents">'
+   + '<article><h3>'+link('/servicios/reparacion/','El portero falla')+'</h3><p>No llama, no se oye o no abre. Revisamos si el problema está en tu vivienda o en el portal.</p></article>'
+   + '<article><h3>'+link('/servicios/comunidades/','Queremos renovar la comunidad')+'</h3><p>Compara qué se puede reparar, qué conviene cambiar y qué cableado se puede aprovechar.</p></article>'
+   + '<article><h3>'+link('/servicios/instalacion/','Quiero instalar un videoportero')+'</h3><p>Para una vivienda, un local o una entrada nueva. Valoramos la placa, el recorrido del cable y la apertura.</p></article>'
+   + '</div><p class="home-intents-more">¿Solo quieres añadir una función? '+link('/servicios/wifi/','Atender desde el móvil')+' · '+link('/servicios/llaveros/','Abrir con llavero')+'</p>','elige-servicio')
  + (featuredJobs.length ? band('Trabajos reales en viviendas y comunidades',
     '<p class="readable">Fotos de nuestros técnicos en portales de comunidades. Consulta la placa de cada edificio y los detalles de la intervención.</p>'
     +jobCards(featuredJobs,true)+'<p>'+link('/trabajos/','Ver todos los trabajos y fotografías →')+'</p>','trabajos-destacados') : '')
- + '<div class="service-strip">'+band('¿Qué necesita tu entrada?',serviceCards+'<p>'+link('/trabajos/#casos','Ver casos de comunidades →')+'</p>')+'</div>'
  + brandSection
  + band('Guías para viviendas y comunidades',guideCards(guiasBase)+'<p>'+link('/guias/','Consultar todas las guías →')+'</p>','guias')
  + band('Antes de cambiarlo, comprobamos si se puede reparar',illustratedText(repairQuote+'<p>Para orientar el diagnóstico, dinos si el fallo afecta a una vivienda o a todo el portal: si no llega la llamada, si se pierde el audio, si la pantalla queda sin imagen o si no abre la puerta. Son síntomas distintos y no siempre requieren cambiar el equipo completo.</p><p>'+link('/servicios/reparacion/','Consultar reparación de porteros y videoporteros →')+'</p>','cableado-de-placa'))
@@ -625,7 +632,9 @@ const antennaNeighbours = towns.filter(t => t.entry && t !== artziniega && dista
  .sort((a,b) => distance(artziniega,a)-distance(artziniega,b));
 page('/servicios/antenas/','Instalación y reparación de antenas TDT y parabólicas','Instalación y reparación de antenas TDT y parabólicas en '+antennaCoverage+'. Tel. '+phone+'.',
  hero('Televisión y señal','Antenista para TDT y parabólicas','Atendemos instalaciones y averías de televisión en viviendas y comunidades de '+antennaCoverage+'. Salida desde Bilbao para el norte y desde San Sebastián de los Reyes para Madrid. Desplazamiento acordado previamente.','','una antena')
- +'<nav class="wrap coverage-nav" aria-label="Servicio de antenista">'+link('#tdt-tomas','TDT y tomas')+link('#antena-comunitaria','Comunidades')+link('#parabolicas','Parabólicas')+link(requestPath('',false,'antena'),'Preparar consulta')+'</nav>'
+ +'<nav class="wrap coverage-nav" aria-label="Servicio de antenista">'+link('#tdt-tomas','TDT y tomas')+link('#antena-comunitaria','Comunidades')+link('#parabolicas','Parabólicas')+link('#antenas-por-provincia','Buscar por provincia')+link(requestPath('',false,'antena'),'Preparar consulta')+'</nav>'
+ +band('Servicio de antenista por provincia','<p class="readable">Consulta en qué municipios atendemos la TDT, las parabólicas y las antenas comunitarias. La disponibilidad se confirma al concertar la visita.</p>','antenas-por-provincia')
+ +antennaProvinceLinks
  +band('Cambio de torreta y antenas después de un temporal',
    '<p>Si la imagen se corta al soplar el viento, indica si falla una sola toma o toda la vivienda. Si desde la calle se aprecia que el mástil está inclinado, menciona también ese detalle al pedir la visita.</p><p>'+link(artziniega.path+'#trabajos','Ver el cambio de torreta y antenas en Artziniega')+'</p>')
  +antenasServicio.map(section=>band(section.title,section.body,section.id)).join('')
@@ -694,7 +703,7 @@ for (const area of areaList) {
  const provinceAntennas = antennaHubs.filter(town=>town.area===area);
  page(areaUrl,installationSearch[area.slug]?.[0] || provinceTitle,installationSearch[area.slug]?.[1] || provinceTitle+'. Salida desde '+originFor(area.name)+'. Tel. '+contactFor(area.name).phone+'.',
   hero('Cobertura provincial',provinceTitle,area.intro,area.name,'un portero o videoportero','hero-local')
-  +'<nav class="wrap province-nav" aria-label="Servicios y municipios de '+esc(area.name)+'">'+link('#municipios','Buscar municipio')+link('#servicio-provincial','Qué revisamos')+(areaJobs.length ? link('#trabajos','Trabajos de la zona') : '')+(provinceAntennas.length ? link('#antenas','Antenas y televisión') : '')+link('/zonas/?'+new URLSearchParams({provincia:area.name})+'#rutas-desde-bilbao','Consultar kilómetros')+'</nav>'
+  +'<nav class="wrap province-nav" aria-label="Servicios y municipios de '+esc(area.name)+'">'+link('#municipios','Buscar municipio')+link('#servicio-provincial','Qué revisamos')+(areaJobs.length ? link('#trabajos','Trabajos de la zona') : '')+(provinceAntennas.length ? link('#antenas','Antenista: TDT y parabólicas') : '')+link('/zonas/?'+new URLSearchParams({provincia:area.name})+'#rutas-desde-bilbao','Consultar kilómetros')+'</nav>'
   +(area.slug === 'gipuzkoa' ? band('Instalar un videoportero o reparar el audio del portal',
     '<p>Si la comunidad quiere pasar de audio a cámara, '+link('/guias/presupuesto-videoportero-comunidad/','comparad las opciones por vivienda')+'. Si el equipo ya tiene cámara y falla la conversación, indicad en qué sentido falla el audio. En Donostia reparamos el grupo fónico de una placa Golmar Nexa.</p><p>'+link('/gipuzkoa/donostia-san-sebastian/#trabajos','Ver la placa y la reparación en Navarra 20')+'</p>') : '')
   +municipalDirectory(area)
@@ -707,7 +716,7 @@ for (const area of areaList) {
   +(areaJobs.length ? band('Trabajos documentados en '+area.name,jobCards(areaJobs.slice(0,area.slug==='cantabria'?5:4),true)+'<p>'+link('/trabajos/','Ver todos los trabajos documentados →')+'</p>','trabajos') : '')
   +'<section class="wrap">'+communityLink(area.name)+'</section>'
   +relatedGuides(serviceHeading,areaJobs,provincialGuideIds[area.slug])
-  +(provinceAntennas.length ? '<section class="wrap section province-antennas" id="antenas"><h2>Antenas y televisión en '+esc(area.name)+'</h2><p class="readable">Revisión de señal TDT, antenas colectivas y parabólicas. Elige tu municipio para preparar el aviso y consultar las localidades cercanas.</p>'+list(ordered(provinceAntennas).map(town=>'<li>'+link(town.path+'#antenas','Antenista en '+town.name)+'</li>'))+'<p>'+link('/servicios/antenas/','Cómo revisamos las antenas y la señal →')+' · '+link(requestPath(area.name,false,'antena'),'Preparar consulta de antenas')+'</p></section>' : '')
+  +(provinceAntennas.length ? '<section class="wrap section province-antennas" id="antenas"><h2>Antenista en '+esc(area.name)+'</h2><p class="readable">Revisión de señal TDT, antenas colectivas y parabólicas. Elige tu municipio para preparar el aviso y consultar las localidades cercanas.</p>'+list(ordered(provinceAntennas).map(town=>'<li>'+link(town.path+'#antenas','Antenista en '+town.name)+'</li>'))+'<p>'+link('/servicios/antenas/','Cómo revisamos las antenas y la señal →')+' · '+link('/contacto/?'+new URLSearchParams({servicio:'antena',...(area.slug==='madrid'?{zona:'madrid'}:{})}),'Preparar consulta de antenas')+'</p></section>' : '')
   +travelNotice(area.name,'',area.name)+callout(area.name),{place:area.name,trail:[['/zonas/','Zonas'],['',area.name]],service:provinceTitle,image:areaJobs[0]?.path});
  for (const town of area.main) {
   const [,heading,advice,seo={}]=town.entry;

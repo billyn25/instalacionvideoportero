@@ -588,3 +588,14 @@ body:has(#contact-sheet[open]) { overflow: hidden }
 .guide-directory-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.5rem;margin-block:1.25rem .4rem}
 .guide-directory-nav a{min-height:44px;display:flex;align-items:center;padding:.5rem .76rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
 .guide-directory-nav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* Home only: service choice before the featured work. */
+.cards.home-intents {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+}
+.home-intents article { padding: 1rem 1.15rem; border-block-start: 2px solid var(--accent) }
+.home-intents h3 { margin: 0 }
+.home-intents h3 a { display: inline-flex; align-items: center; min-height: 44px }
+.home-intents p { margin: 0 0 .25rem }
+.home-intents-more { margin: 1rem 0 0 }
+.home-intents-more a { display: inline-block; padding-block: .25rem }

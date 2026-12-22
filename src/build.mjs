@@ -610,7 +610,7 @@ for (const [id,name,copy,detail] of servicios) {
     })) : '')) : '')
   +(serviceExamples[id] ? band('Fotos de equipos e instalaciones',servicePhotos(serviceExamples[id])) : '')
   +band('Guías sobre este servicio',guideCards(guias.filter(guide => guide.service === id || guide.id === 'videoportero-dos-hilos-ip-wifi' && id === 'wifi')))
-  +'<section class="wrap">'+communityLink('')+'</section>'+band('Dónde damos servicio',areaCards())+callout(),
+  +'<section class="wrap">'+communityLink('')+'</section>'+band('Dónde damos servicio',areaCards())+callout('',id),
   {trail:[['/servicios/','Servicios'],['',name]],service:name});
 }
 const weatherLocations = read('data/aemet-alava.json');
@@ -637,6 +637,8 @@ page('/servicios/antenas/','Instalación y reparación de antenas TDT y paraból
  +antennaProvinceLinks
  +band('Cambio de torreta y antenas después de un temporal',
    '<p>Si la imagen se corta al soplar el viento, indica si falla una sola toma o toda la vivienda. Si desde la calle se aprecia que el mástil está inclinado, menciona también ese detalle al pedir la visita.</p><p>'+link(artziniega.path+'#trabajos','Ver el cambio de torreta y antenas en Artziniega')+'</p>')
+ +band('Instalación de TDT con previo de mástil en Santoña',
+   '<p>En esta instalación, el amplificador va junto a la antena, antes del cable de bajada. Si la TDT falla en varias tomas, anota cuáles fallan y si pierdes todos los canales o solo algunos. Eso orienta dónde medir antes de añadir otro amplificador.</p><p>'+link('/cantabria/santona/#trabajos','Ver la instalación de TDT en Santoña')+'</p>')
  +antenasServicio.map(section=>band(section.title,section.body,section.id)).join('')
  +band('Equipos de televisión que revisamos',servicePhotos(imageSets.antenas))
  +band('Guías para explicar la avería',guideCards(guiasAntenas))
@@ -785,7 +787,12 @@ for (const area of areaList) {
     +'<p>'+link(requestPath(town.name,true),'Preparar presupuesto de comunidad en '+town.name+' →')+'</p>'
     +(areaJobs.length && !localJobs.length ? '<p>'+link(areaUrl+'#trabajos','Consultar trabajos documentados en '+area.name)+'</p>' : ''))
    +(antenas[town.code] ? band('Antenista en '+town.name,
-     '<h3>Instalación y reparación de antenas TDT y parabólicas</h3><p class="readable">'+esc(antenas[town.code])+'</p><ul><li>Revisión de recepción y medición en los puntos afectados.</li><li>Comprobación de cable, conexiones, tomas y amplificación según la avería.</li><li>Presupuesto de reparación o instalación con los materiales y las pruebas previstas.</li></ul><p>'+link(requestPath(town.name,false,'antena'),'Preparar consulta de antenas en '+town.name)+' · '+link('/servicios/antenas/','Cómo revisamos la instalación')+'</p>'
+     '<h3>Instalación y reparación de antenas TDT y parabólicas</h3><p class="readable">'+esc(antenas[town.code])+'</p>'
+     +(town.code === '39079'
+       ? '<p>En el trabajo documentado en Santoña se instaló un previo de mástil. Si toda la vivienda dejó de recibir señal, comprueba si la fuente de alimentación accesible tiene corriente y qué tomas fallan. No desmontes el previo de cubierta; conviene medir antes de cambiarlo.</p><p>'+link('#trabajos','Ver la instalación y la fotografía de Santoña')+'</p>'
+       : town.code === '01004'
+       ? '<p>Después de un temporal, si ves desde un lugar seguro que la antena o el soporte se han desplazado, no subas a ajustar el mástil. Indica si el fallo comenzó con el viento o solo se pierde un grupo de canales. En el caso de Artziniega se renovó el soporte; no significa que toda avería requiera sustituirlo.</p><p>'+link('#trabajos','Ver el cambio de torreta y antenas en Artziniega')+'</p>'
+       : '')+'<ul><li>Revisión de recepción y medición en los puntos afectados.</li><li>Comprobación de cable, conexiones, tomas y amplificación según la avería.</li><li>Presupuesto de reparación o instalación con los materiales y las pruebas previstas.</li></ul><p>'+link(requestPath(town.name,false,'antena'),'Preparar consulta de antenas en '+town.name)+' · '+link('/servicios/antenas/','Cómo revisamos la instalación')+'</p>'
      +'<h3>Ayuda para preparar este aviso</h3>'+guideCards(antennaGuidesAt(town.code))
      +(localAntennaNearby.length ? '<h3>Antenas en pueblos cercanos</h3>'+list(localAntennaNearby.map(place =>
        '<li id="antena-municipio-'+place.code+'"><strong>'+esc(place.name)+'</strong><br>'+

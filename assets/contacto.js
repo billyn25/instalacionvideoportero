@@ -32,6 +32,12 @@
     const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
     const madridMunicipios = new Set(JSON.parse(form.dataset.madridMunicipios || '[]').map(normalize));
     const norteMunicipios = new Set(JSON.parse(form.dataset.norteMunicipios || '[]').map(normalize));
+    const isMadridTown = text => {
+      if (madridMunicipios.has(normalize(text))) return true;
+      const qualified = /^([^,]+),\s*([^,]+)$/.exec(text);
+      return Boolean(qualified && normalize(qualified[2]) === 'madrid' &&
+        madridMunicipios.has(normalize(qualified[1])));
+    };
     const channels = {
       norte:{phone:'641 49 05 36',mobile:'34641490536',origin:'Bilbao'},
       madrid:{phone:'614 78 99 45',mobile:'34614789945',origin:'San Sebastián de los Reyes'}
@@ -79,10 +85,10 @@
     if (municipio && field('municipio')) {
       field('municipio').value = municipio.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 90);
     }
-    if (params.get('zona')==='madrid' || madridMunicipios.has(normalize(value('municipio')))) field('zona').value='madrid';
+    if (params.get('zona')==='madrid' || isMadridTown(value('municipio'))) field('zona').value='madrid';
     field('zona')?.addEventListener('change',updateZone);
     field('municipio')?.addEventListener('change',()=>{
-      if(madridMunicipios.has(normalize(value('municipio')))) field('zona').value='madrid';
+      if(isMadridTown(value('municipio'))) field('zona').value='madrid';
       else if(norteMunicipios.has(normalize(value('municipio')))) field('zona').value='norte';
       updateZone();
     });
